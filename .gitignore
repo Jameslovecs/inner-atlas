@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.sites-runtime/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+.DS_Store
+coverage/
+test-results/
+playwright-report/
+*.tar.gz
+personal-data/

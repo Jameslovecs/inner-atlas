@@ -1,0 +1,2703 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-09T02:36:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 1561616311,
+      "lat": 37.3193479,
+      "lon": -121.948438,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "377",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Santana Row",
+        "addr:unit": "1130",
+        "amenity": "cafe",
+        "branch": "Santana Row",
+        "brand": "Peet's Coffee",
+        "brand:wikidata": "Q1094101",
+        "breakfast": "yes",
+        "cuisine": "coffee_shop",
+        "delivery": "yes",
+        "image": "http://www.santanarow.com/images/vendor/PeetsCoffee-2.jpg",
+        "internet_access": "wlan",
+        "level": "0",
+        "name": "Peet's Coffee",
+        "opening_hours": "Mo-Th 06:00-17:00; Fr 06:00-18:30; Sa-Su 07:00-18:30",
+        "payment:contactless": "yes",
+        "phone": "+1 408-213-1071",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2109330888,
+      "lat": 37.3193548,
+      "lon": -121.9481608,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "377",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Santana Row",
+        "addr:unit": "1125",
+        "amenity": "restaurant",
+        "contact:facebook": "zazilcocinamexicana",
+        "contact:instagram": "zazilcocinamexicana",
+        "cuisine": "mexican",
+        "image": "http://www.santanarow.com/images/vendor/Zazil-1.jpg",
+        "level": "0",
+        "name": "Zazil",
+        "opening_hours": "Mo-Th 11:30-22:00; Fr 11:30-23:30; Sa 10:30-23:30; Su 10:30-22:00",
+        "phone": "+1 408-564-4162",
+        "website": "https://zazilsantanarow.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2109330894,
+      "lat": 37.3193489,
+      "lon": -121.948609,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "377",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Santana Row",
+        "addr:unit": "1140",
+        "amenity": "restaurant",
+        "cuisine": "indian",
+        "level": "0",
+        "name": "Fitoor",
+        "opening_hours": "Mo-Th 11:30-21:30,14:30-17:00; Fr 11:30-22:30,14:30-17:00; Sa 11:30-22:30; Su 11:30-21:30",
+        "phone": "+1 408-705-2233",
+        "website": "https://eatdrinkfitoor.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2109337124,
+      "lat": 37.3195807,
+      "lon": -121.9481564,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "377",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Santana Row",
+        "addr:unit": "1110",
+        "branch": "Santana Row",
+        "brand": "Loft",
+        "brand:wikidata": "Q62075137",
+        "clothes": "women",
+        "image": "http://www.santanarow.com/images/vendor/Loft-1.jpg",
+        "level": "0",
+        "name": "Loft",
+        "official_name": "LOFT Santana Row",
+        "opening_hours": "Mo-Th 11:00-19:00; Fr 11:00-20:00; Sa 11:00-21:00; Su 11:00-18:00",
+        "phone": "+1 408-246-2684",
+        "ref": "1365",
+        "shop": "clothes",
+        "website": "https://www.loft.com/store/ca/san-jose/377-santana-row"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2109382527,
+      "lat": 37.3201928,
+      "lon": -121.9481554,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "377",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Santana Row",
+        "addr:unit": "1010",
+        "brand": "Sephora",
+        "brand:wikidata": "Q2408041",
+        "check_date": "2026-09-27",
+        "contact:facebook": "sephora",
+        "contact:instagram": "sephorasantanarow",
+        "contact:twitter": "sephora",
+        "contact:youtube": "https://www.youtube.com/user/sephora/tutorials",
+        "disused:shop": "clothes",
+        "disused:website": "http://www.thebluesjeanbar.com/",
+        "image": "http://www.santanarow.com/images/vendor/Sephora-2.jpg",
+        "level": "0",
+        "name": "Sephora",
+        "old_name": "The Blues Jean Bar",
+        "opening_hours": "Mo-Th 11:00-20:00; Fr-Sa 11:00-21:00; Su 11:00-19:00",
+        "phone": "+1 408-247-0907",
+        "shop": "cosmetics",
+        "website": "https://www.sephora.com/happening/stores/santanarow"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2109406228,
+      "lat": 37.3202549,
+      "lon": -121.9481565,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "377",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Santana Row",
+        "addr:unit": "1015",
+        "image": "http://www.santanarow.com/images/vendor/Cast_Final.jpg",
+        "level": "0",
+        "name": "emilia george",
+        "shop": "toys"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2109406229,
+      "lat": 37.3203963,
+      "lon": -121.9481659,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "377",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Santana Row",
+        "addr:unit": "1025",
+        "brand": "TravisMathew",
+        "brand:wikidata": "Q128212818",
+        "check_date": "2026-09-27",
+        "clothes": "men;sports",
+        "disused:website": "http://www.donaldjpliner.com/",
+        "image": "http://www.santanarow.com/images/vendor/TravisMatthew-2.jpg",
+        "level": "0",
+        "name": "TravisMathew",
+        "opening_hours": "Mo-Sa 10:00-21:00; Su 11:00-19:00",
+        "phone": "+1 669-377-1093",
+        "shop": "clothes",
+        "sport": "golf",
+        "website": "https://www.travismathew.com/stores/T014"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2109414092,
+      "lat": 37.3204004,
+      "lon": -121.9483913,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "377",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Santana Row",
+        "addr:unit": "1030",
+        "brand": "Chico's",
+        "brand:wikidata": "Q5096393",
+        "email": "customerservice@chicos.com",
+        "image": "http://www.santanarow.com/images/vendor/Chicos-2.jpg",
+        "level": "0",
+        "name": "Chico's",
+        "official_name": "Chico’s Santana Row Store 351",
+        "opening_hours": "Mo-Sa 10:00-19:00; Su 11:00-18:00",
+        "phone": "+1 408-554-9030",
+        "ref": "351",
+        "shop": "clothes",
+        "website": "https://www.chicos.com/locations/us/ca/san-jose/377-santana-row/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2192745275,
+      "lat": 37.3230349,
+      "lon": -121.9475903,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "300",
+        "addr:postcode": "95128-2423",
+        "addr:state": "CA",
+        "addr:street": "Santana Row",
+        "addr:unit": "101",
+        "alcohol": "yes",
+        "amenity": "restaurant",
+        "branch": "San Jose - Santana Row",
+        "brand": "Yard House",
+        "brand:wikidata": "Q21189156",
+        "check_date": "2026-09-27",
+        "cuisine": "american",
+        "image": "https://media.yardhouse.com/en_us/images/marketing/san-jose-ca-yard-house-599x430.jpg.jpg",
+        "name": "Yard House",
+        "opening_hours": "Mo-Su 11:00-24:00",
+        "phone": "+1 408-241-9273",
+        "ref": "8330",
+        "start_date": "2011-04-17",
+        "takeaway": "yes",
+        "website": "https://www.yardhouse.com/locations/ca/san-jose/san-jose-santana-row/8330"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2356410374,
+      "lat": 37.324056,
+      "lon": -121.950549,
+      "tags": {
+        "addr:street": "Stevens Creek Boulevard",
+        "brand": "David's Bridal",
+        "brand:wikidata": "Q5230388",
+        "clothes": "wedding",
+        "name": "David's Bridal",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2356411890,
+      "lat": 37.3240702,
+      "lon": -121.9507662,
+      "tags": {
+        "brand": "Men's Wearhouse",
+        "brand:wikidata": "Q57405513",
+        "name": "Men's Wearhouse",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2356416356,
+      "lat": 37.3240076,
+      "lon": -121.9515836,
+      "tags": {
+        "amenity": "fast_food",
+        "cuisine": "pizza",
+        "name": "Tony and Alba's"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2904987063,
+      "lat": 37.3227261,
+      "lon": -121.9475813,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "300",
+        "addr:postcode": "95128",
+        "addr:street": "Santana Row",
+        "addr:unit": "110",
+        "amenity": "restaurant",
+        "cuisine": "mexican",
+        "name": "Taqueria Parranga",
+        "old_name": "Chika",
+        "phone": "+1 408-333-9339",
+        "website": "https://parranga.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772566,
+      "lat": 37.3262162,
+      "lon": -121.946534,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "2400",
+        "addr:postcode": "95050",
+        "addr:street": "Forest Avenue",
+        "brand": "Nordstrom",
+        "brand:wikidata": "Q174310",
+        "internet_access": "wlan",
+        "level": "0;1;2",
+        "name": "Nordstrom",
+        "opening_hours": "Mo-Sa 10:00-21:00; Su 11:00-19:00",
+        "shop": "department_store",
+        "toilets": "yes",
+        "website": "https://www.nordstrom.com/store-details/nordstrom-valley-fair"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772568,
+      "lat": 37.3245504,
+      "lon": -121.948089,
+      "tags": {
+        "branch": "Mens and Home Store",
+        "brand": "Macy's",
+        "brand:wikidata": "Q629269",
+        "check_date": "2026-09-27",
+        "check_date:internet_access": "2026-09-27",
+        "internet_access": "wlan",
+        "level": "0;1",
+        "name": "Macy's",
+        "opening_hours": "Mo-Sa 10:00-21:00; Su 11:00-20:00",
+        "shop": "department_store",
+        "toilets": "yes",
+        "toilets:wheelchair": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772595,
+      "lat": 37.3263187,
+      "lon": -121.9441476,
+      "tags": {
+        "amenity": "fast_food",
+        "brand": "Nick The Greek",
+        "brand:wikidata": "Q117222612",
+        "check_date": "2026-07-02",
+        "cuisine": "greek",
+        "level": "1",
+        "name": "Nick The Greek",
+        "takeaway": "yes",
+        "was:name": "Super Duper",
+        "website": "https://www.nickthegreek.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772596,
+      "lat": 37.3263383,
+      "lon": -121.94422,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "amenity": "fast_food",
+        "branch": "Westfield Valley Fair",
+        "brand": "Panda Express",
+        "brand:wikidata": "Q1358690",
+        "check_date": "2026-07-02",
+        "cuisine": "chinese",
+        "level": "1",
+        "name": "Panda Express",
+        "opening_hours": "Mo-Sa 10:00-21:00; Su 11:00-19:00",
+        "phone": "+1 408-248-0306",
+        "takeaway": "yes",
+        "website": "https://www.pandaexpress.com/locations/ca/santa-clara/633"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772597,
+      "lat": 37.326308,
+      "lon": -121.9440585,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2026-07-02",
+        "cuisine": "noodle",
+        "drive_through": "no",
+        "level": "1",
+        "name": "Ox 9 Lan Zhou Handpulled Noodles"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772599,
+      "lat": 37.3261719,
+      "lon": -121.943958,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "amenity": "fast_food",
+        "level": "1",
+        "name": "Sushi Burrito",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772601,
+      "lat": 37.3263082,
+      "lon": -121.944498,
+      "tags": {
+        "amenity": "fast_food",
+        "check_date": "2025-04-08",
+        "cuisine": "asian",
+        "level": "1",
+        "name": "KoJa Kitchen",
+        "website": "https://www.kojakitchen.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772603,
+      "lat": 37.3263157,
+      "lon": -121.9446601,
+      "tags": {
+        "amenity": "fast_food",
+        "brand": "Sarku Japan",
+        "brand:wikidata": "Q7424243",
+        "check_date": "2025-04-08",
+        "cuisine": "japanese",
+        "level": "1",
+        "name": "Sarku Japan",
+        "takeaway": "yes",
+        "was:name": "Boudin SF"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772604,
+      "lat": 37.3263113,
+      "lon": -121.944575,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95050",
+        "addr:street": "Stevens Creek Boulevard",
+        "amenity": "restaurant",
+        "cuisine": "mongolian_grill",
+        "description": "Mongolian BBQ Kitchen",
+        "disused:brand": "Loving Hut",
+        "disused:brand:wikidata": "Q3491655",
+        "disused:cuisine": "international",
+        "disused:diet:vegan": "only",
+        "disused:name": "Loving Hut",
+        "level": "1",
+        "name": "Mong"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772605,
+      "lat": 37.3261523,
+      "lon": -121.944326,
+      "tags": {
+        "amenity": "ice_cream",
+        "brand": "Häagen-Dazs",
+        "brand:wikidata": "Q1143333",
+        "cuisine": "ice_cream",
+        "level": "1",
+        "name": "Häagen-Dazs"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772606,
+      "lat": 37.3260663,
+      "lon": -121.944654,
+      "tags": {
+        "amenity": "fast_food",
+        "brand": "Planet Smoothie",
+        "brand:wikidata": "Q7201170",
+        "cuisine": "smoothie",
+        "level": "1",
+        "name": "Planet Smoothie",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772607,
+      "lat": 37.3261898,
+      "lon": -121.9440933,
+      "tags": {
+        "amenity": "cafe",
+        "level": "1",
+        "name": "Mug & Munch"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772608,
+      "lat": 37.3261561,
+      "lon": -121.9448082,
+      "tags": {
+        "amenity": "fast_food",
+        "cuisine": "thai",
+        "level": "1",
+        "name": "Ruby Thai"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772609,
+      "lat": 37.324708,
+      "lon": -121.9448107,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Starbucks",
+        "brand:wikidata": "Q37158",
+        "check_date:opening_hours": "2024-05-11",
+        "cuisine": "coffee_shop",
+        "level": "1",
+        "name": "Starbucks",
+        "official_name": "Starbucks Coffee",
+        "opening_hours:signed": "no",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772621,
+      "lat": 37.3272398,
+      "lon": -121.9492097,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "2467",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Forest Avenue",
+        "amenity": "ice_cream",
+        "brand": "Baskin-Robbins",
+        "brand:wikidata": "Q584601",
+        "cuisine": "ice_cream",
+        "name": "Baskin-Robbins",
+        "opening_hours": "11:00-22:00",
+        "phone": "+1 408-296-0707",
+        "website": "https://locations.baskinrobbins.com/ca/san-jose/2467-forest-ave-360129-br"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772626,
+      "lat": 37.3263195,
+      "lon": -121.9447361,
+      "tags": {
+        "amenity": "restaurant",
+        "brand": "Pizza My Heart",
+        "brand:wikidata": "Q7199970",
+        "check_date": "2024-06-22",
+        "cuisine": "pizza",
+        "level": "1",
+        "name": "Pizza My Heart"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772627,
+      "lat": 37.3261352,
+      "lon": -121.943626,
+      "tags": {
+        "amenity": "restaurant",
+        "brand": "California Pizza Kitchen",
+        "brand:wikidata": "Q15109854",
+        "cuisine": "pizza",
+        "level": "0",
+        "name": "California Pizza Kitchen",
+        "short_name": "CPK"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3700772628,
+      "lat": 37.3256234,
+      "lon": -121.9436156,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "1319",
+        "brand": "Lego",
+        "brand:wikidata": "Q25385996",
+        "level": "0",
+        "name": "Lego",
+        "operator": "LEGO Brand Retail Westfield Valley Fair",
+        "shop": "toys"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3742002188,
+      "lat": 37.3273762,
+      "lon": -121.9495617,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "2477",
+        "addr:postcode": "95128",
+        "addr:street": "Forest Avenue",
+        "name": "All About Recovery",
+        "shop": "gift",
+        "website": "https://allaboutrecovery.org/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3742044276,
+      "lat": 37.3203705,
+      "lon": -121.9498295,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "377",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Santana Row",
+        "addr:unit": "1090",
+        "amenity": "restaurant",
+        "branch": "San Jose, California",
+        "brand": "Fogo de Chão",
+        "brand:wikidata": "Q5464133",
+        "contact:facebook": "FogoSanJose",
+        "cuisine": "brazilian;steak_house",
+        "image": "http://www.santanarow.com/images/vendor/FogoDeChao-1.jpg",
+        "level": "0",
+        "name": "Fogo de Chão",
+        "name:pt": "Fogo de Chão",
+        "opening_hours": "Mo-Th 17:00-22:00; Fr-Sa 17:00-22:30; Su 14:00-21:00",
+        "operator": "Fogo De Chao LCC",
+        "phone": "+1 408-244-7001",
+        "ref": "110",
+        "website": "https://fogodechao.com/location/san-jose/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3742061699,
+      "lat": 37.3241615,
+      "lon": -121.9504303,
+      "tags": {
+        "name": "Balance Fitness Equipment Warehouse",
+        "shop": "sports",
+        "sport": "fitness",
+        "website": "https://www.balancefitness.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4304898118,
+      "lat": 37.3236206,
+      "lon": -121.9350494,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "2301",
+        "addr:postcode": "95128",
+        "addr:street": "Stevens Creek Boulevard",
+        "amenity": "restaurant",
+        "check_date:opening_hours": "2026-07-12",
+        "cuisine": "mediterranean",
+        "name": "Falafel Drive In",
+        "opening_hours": "Mo-Sa 10:00-20:00; Su 10:00-18:00",
+        "outdoor_seating": "yes",
+        "takeaway": "yes",
+        "toilets": "yes",
+        "toilets:access": "customers",
+        "toilets:wheelchair": "no",
+        "website": "https://falafelsdrivein.com/",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4742123414,
+      "lat": 37.3261577,
+      "lon": -121.944155,
+      "tags": {
+        "amenity": "restaurant",
+        "brand": "Din Tai Fung",
+        "brand:en": "Din Tai Fung",
+        "brand:wikidata": "Q699142",
+        "brand:zh": "鼎泰豐",
+        "check_date": "2026-07-02",
+        "cuisine": "taiwanese",
+        "description": "soup dumplings and noodles",
+        "level": "0",
+        "name": "Din Tai Fung",
+        "name:en": "Din Tai Fung",
+        "name:zh": "鼎泰豐",
+        "opening_hours": "Mo-Fr 11:00-21:30; Sa 10:00-21:30; Su 10:00-21:00",
+        "website": "https://dintaifungusa.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4821635514,
+      "lat": 37.3235872,
+      "lon": -121.9368297,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "2455",
+        "addr:street": "Stevens Creek Boulevard",
+        "amenity": "restaurant",
+        "capacity": "50",
+        "cuisine": "mexican",
+        "delivery": "no",
+        "name": "Taco Mania",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4878841126,
+      "lat": 37.3154773,
+      "lon": -121.949719,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "642",
+        "addr:postcode": "95128",
+        "addr:street": "South Winchester Boulevard",
+        "alt_name": "Krung Thai",
+        "amenity": "restaurant",
+        "cuisine": "thai",
+        "level": "0",
+        "name": "Krungthai",
+        "opening_hours": "Tu-Fr 11:30-14:30,17:00-21:00; Sa-Su 12:00-15:00,17:00-21:00",
+        "toilets": "yes",
+        "toilets:access": "customers",
+        "website": "http://www.originalkrungthai.com/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4944302774,
+      "lat": 37.3224879,
+      "lon": -121.932473,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "2208",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Business Circle",
+        "amenity": "restaurant",
+        "cuisine": "ethiopian",
+        "name": "Walia Ethiopian Cuisine"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6307534104,
+      "lat": 37.330355,
+      "lon": -121.9510052,
+      "tags": {
+        "addr:housenumber": "1827",
+        "amenity": "restaurant",
+        "contact:phone": "+1-408-248-9144",
+        "contact:website": "http://yukisushi.com/",
+        "cuisine": "japanese",
+        "name": "Yuki Sushi",
+        "opening_hours": "Tu-Fr 11:30-14:00, Tu-Sa 16:30-20:00, Su 16:30-19:30"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6387024640,
+      "lat": 37.3251323,
+      "lon": -121.9471122,
+      "tags": {
+        "addr:unit": "2333",
+        "amenity": "restaurant",
+        "check_date:opening_hours": "2025-01-25",
+        "cuisine": "ramen;japanese",
+        "delivery": "no",
+        "diet:vegan": "no",
+        "diet:vegetarian": "yes",
+        "indoor_seating": "yes",
+        "level": "1",
+        "name": "Ramen Nagi",
+        "name:ja": "凪",
+        "opening_hours": "Mo-Su 11:00-14:30,17:00-21:00",
+        "opening_hours:url": "https://ramennagiusa.com/locations",
+        "outdoor_seating": "no",
+        "takeaway": "no",
+        "toilets": "no",
+        "website": "https://ramennagiusa.com/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7644965189,
+      "lat": 37.3231368,
+      "lon": -121.9323021,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "2223",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Business Circle",
+        "addr:unit": "10",
+        "amenity": "restaurant",
+        "cuisine": "mexican;seafood",
+        "name": "Nando’s",
+        "not:brand:wikidata": "Q3472954",
+        "old_name": "Armando’s",
+        "strapline": "Marisqueros de Corazón"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8197683823,
+      "lat": 37.3256493,
+      "lon": -121.945396,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95035",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "2217",
+        "brand": "Ecco",
+        "brand:wikidata": "Q1280255",
+        "level": "1",
+        "name": "Ecco",
+        "shop": "shoes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8197684018,
+      "lat": 37.3254102,
+      "lon": -121.9448507,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "1111",
+        "brand": "White House Black Market",
+        "brand:wikidata": "Q7994858",
+        "level": "0",
+        "name": "White House Black Market",
+        "opening_hours": "Mo 10:00-21:00; Tu 10:00-18:00; We 09:00-18:00; Th-Sa 10:00-21:00; Su 10:00-20:00",
+        "phone": "+1 408-260-8231",
+        "shop": "clothes",
+        "website": "https://www.whitehouseblackmarket.com/locations/us/ca/santa-clara/2855-stevens-creek-blvd/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8200102517,
+      "lat": 37.3252217,
+      "lon": -121.9435242,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "2255",
+        "check_date": "2024-06-22",
+        "level": "1",
+        "name": "Sports Fever",
+        "operator": "DSA Sports",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8200102617,
+      "lat": 37.3263308,
+      "lon": -121.945514,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "brand": "Lucky Brand",
+        "brand:wikidata": "Q6697865",
+        "level": "1",
+        "name": "Lucky Brand",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8200102618,
+      "lat": 37.3254038,
+      "lon": -121.9459346,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "2305",
+        "branch": "Valley Fair",
+        "brand": "Ann Taylor",
+        "brand:wikidata": "Q4766699",
+        "check_date": "2026-05-23",
+        "clothes": "women",
+        "level": "1",
+        "name": "Ann Taylor",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8566226139,
+      "lat": 37.3263403,
+      "lon": -121.945538,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2847",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "brand": "Louis Vuitton",
+        "brand:wikidata": "Q191485",
+        "level": "0",
+        "name": "Louis Vuitton",
+        "operator": "Louis Vuitton USA Inc.",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8566226140,
+      "lat": 37.3243358,
+      "lon": -121.9450919,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2847",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "brand": "Bloomingdale's",
+        "brand:wikidata": "Q283383",
+        "image": "https://rstatic.stores.bloomingdales.com.prod.rioseo.com/locations/2231336_38060_Valley_Fair.jpg",
+        "level": "0;1",
+        "name": "Bloomingdale's",
+        "opening_hours": "Mo 12:00-21:00; Tu-Sa 10:00-21:00; Su 12:00-20:00",
+        "phone": "+1 408-878-6200",
+        "ref": "57",
+        "shop": "department_store",
+        "website": "https://stores.bloomingdales.com.prod.rioseo.com/ca/santaclara/westfield-valley-fair_57.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8566226141,
+      "lat": 37.3243408,
+      "lon": -121.9451667,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2847",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "brand": "Moncler",
+        "brand:wikidata": "Q1548951",
+        "level": "0",
+        "name": "Moncler",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8566226142,
+      "lat": 37.3260189,
+      "lon": -121.945002,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2847",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "brand": "Garage",
+        "brand:wikidata": "Q5521860",
+        "check_date": "2026-09-20",
+        "clothes": "women",
+        "level": "1",
+        "name": "Garage",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8587291899,
+      "lat": 37.3246645,
+      "lon": -121.9435405,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "2801",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "branch": "Valley Fair",
+        "brand": "Macy's Backstage",
+        "brand:wikidata": "Q122914589",
+        "indoor": "yes",
+        "level": "-1",
+        "name": "Macy's Backstage",
+        "shop": "department_store",
+        "toilets": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8587291900,
+      "lat": 37.3250553,
+      "lon": -121.9435367,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "2801",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "brand": "bluemercury",
+        "brand:wikidata": "Q4930376",
+        "indoor": "yes",
+        "level": "0",
+        "name": "bluemercury",
+        "shop": "cosmetics"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8716241848,
+      "lat": 37.3196771,
+      "lon": -121.9481593,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "377",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Santana Row",
+        "addr:unit": "1105",
+        "clothes": "wedding",
+        "contact:facebook": "LaDonnaBridalAtelier",
+        "contact:instagram": "ladonnabridalatelier",
+        "disused:office": "property_management",
+        "image": "http://www.santanarow.com/images/vendor/LaDonna-1.jpg",
+        "level": "0",
+        "name": "La Donna Bridal Atelier",
+        "old_name": "Santana Row Living",
+        "phone": "+1 408-590-8919",
+        "shop": "clothes",
+        "website": "https://www.ladonnabridal.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8790723388,
+      "lat": 37.3227651,
+      "lon": -121.9437493,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "319",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "South Monroe Street",
+        "clothes": "suits",
+        "name": "Elegant Design",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8947396458,
+      "lat": 37.3225162,
+      "lon": -121.9325869,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "2210",
+        "addr:postcode": "95128",
+        "addr:street": "Business Circle",
+        "clothes": "underwear",
+        "name": "Hustler Hollywood",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9339318290,
+      "lat": 37.3235175,
+      "lon": -121.9548006,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "3275",
+        "addr:postcode": "95117",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "115",
+        "name": "Yeganeh Bakery",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9339318291,
+      "lat": 37.3235156,
+      "lon": -121.9547297,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "3275",
+        "addr:postcode": "95117",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "115",
+        "amenity": "cafe",
+        "name": "Kafe Unik"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9429877498,
+      "lat": 37.3235383,
+      "lon": -121.9541219,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "3245",
+        "addr:postcode": "95117",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "amenity": "restaurant",
+        "name": "The Funny Farm Restaurant",
+        "old_name": "Fireside Caffé",
+        "operator": "Funny Farm Incorporated"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9710460636,
+      "lat": 37.3190295,
+      "lon": -121.948945,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "3098",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Olsen Drive",
+        "addr:unit": "10",
+        "amenity": "fast_food",
+        "brand": "Ike's Love and Sandwiches",
+        "brand:wikidata": "Q112028897",
+        "check_date": "2024-10-14",
+        "check_date:opening_hours": "2024-10-14",
+        "cuisine": "sandwich",
+        "image": "http://www.santanarow.com/images/vendor/Ikes-2.jpg",
+        "name": "Ike's Love and Sandwiches",
+        "opening_hours": "Mo-Su 10:00-20:00",
+        "phone": "+1 408-564-5921",
+        "short_name": "Ike's",
+        "takeaway": "yes",
+        "website": "https://locations.ikessandwich.com/ca/san-jose/304/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9710460823,
+      "lat": 37.3214442,
+      "lon": -121.9495699,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "350",
+        "addr:postcode": "95128",
+        "addr:street": "South Winchester Boulevard",
+        "addr:unit": "200",
+        "clothes": "men",
+        "name": "Eli Thomas for Men",
+        "shop": "clothes",
+        "website": "http://www.elithomasformen.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9743931391,
+      "lat": 37.3241943,
+      "lon": -121.9473953,
+      "tags": {
+        "alt_name": "Cheesecake Factory",
+        "amenity": "restaurant",
+        "brand": "The Cheesecake Factory",
+        "brand:wikidata": "Q1045842",
+        "check_date": "2026-07-19",
+        "cuisine": "american",
+        "level": "0",
+        "name": "The Cheesecake Factory"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9743998824,
+      "lat": 37.3245034,
+      "lon": -121.9470898,
+      "tags": {
+        "amenity": "fast_food",
+        "brand": "Shake Shack",
+        "brand:wikidata": "Q1058722",
+        "check_date": "2026-07-19",
+        "cuisine": "burger",
+        "level": "0",
+        "name": "Shake Shack",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9744015049,
+      "lat": 37.3242074,
+      "lon": -121.9467367,
+      "tags": {
+        "amenity": "ice_cream",
+        "brand": "Salt & Straw",
+        "brand:contact:facebook": "SaltandStraw",
+        "brand:contact:instagram": "saltandstraw",
+        "brand:contact:twitter": "saltandstraw",
+        "brand:wikidata": "Q18157659",
+        "check_date": "2026-07-19",
+        "level": "0",
+        "name": "Salt & Straw",
+        "opening_hours": "Mo-Su 11:00-22:00",
+        "opening_hours:url": "https://saltandstraw.com/pages/san-jose",
+        "phone": "+1 408 5122500",
+        "website": "https://saltandstraw.com/pages/san-jose"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9744032250,
+      "lat": 37.3243925,
+      "lon": -121.9471781,
+      "tags": {
+        "amenity": "restaurant",
+        "level": "1",
+        "name": "AsiaLive"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9753608342,
+      "lat": 37.3249934,
+      "lon": -121.9471336,
+      "tags": {
+        "addr:housenumber": "2855",
+        "addr:street": "Stevens Creek Boulevard",
+        "amenity": "fast_food",
+        "check_date": "2026-05-23",
+        "cuisine": "taiwanese",
+        "drive_through": "no",
+        "level": "1",
+        "name": "Shih lin",
+        "name:en": "Shih lin",
+        "name:zh": "士林",
+        "note": "not sure how to enter it in, the store only serves food and has no seating. there is shared seating in the mall, like a food court",
+        "opening_hours": "Mo-Sa 10:00-21:00; Su 10:00-20:00",
+        "opening_hours:url": "https://www.shihlinca.com/locations",
+        "payment:cash": "no",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "source": "survey",
+        "takeaway": "only",
+        "website": "https://www.shihlinca.com/locations#comp-kiqu2obw",
+        "website:menu": "https://www.shihlinca.com/santa-clara"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9925772870,
+      "lat": 37.3235368,
+      "lon": -121.9544141,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "3253",
+        "addr:postcode": "95117",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "amenity": "restaurant",
+        "brand": "Round Table Pizza",
+        "brand:wikidata": "Q7371139",
+        "cuisine": "pizza",
+        "name": "Round Table Pizza"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10160773580,
+      "lat": 37.325396,
+      "lon": -121.946984,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "1015",
+        "branch": "Valley Fair Mall",
+        "brand": "Old Navy",
+        "brand:wikidata": "Q2735242",
+        "indoor": "yes",
+        "level": "1",
+        "name": "Old Navy",
+        "opening_hours": "Mo-Sa 10:00-21:00; Su 11:00-20:00",
+        "phone": "+1 408-916-4078",
+        "ref": "6509",
+        "shop": "clothes",
+        "website": "https://stores.oldnavy.gap.com.prod.rioseo.com/ca/santaclara/oldnavy-6509.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10160783159,
+      "lat": 37.3249266,
+      "lon": -121.947312,
+      "tags": {
+        "amenity": "ice_cream",
+        "brand": "SomiSomi",
+        "brand:wikidata": "Q104879354",
+        "cuisine": "soft_serve;taiyaki;bungeoppang",
+        "description": "Soft serve and Taiyaki",
+        "indoor": "yes",
+        "level": "1",
+        "name": "SomiSomi",
+        "official_name": "SomiSomi Soft Serve & Taiyaki",
+        "opening_hours": "Su 11:00-19:00; Mo-Th 11:00-21:00; Fr,Sa 10:00-21:00",
+        "outdoor_seating": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10160786383,
+      "lat": 37.3253615,
+      "lon": -121.9468165,
+      "tags": {
+        "amenity": "fast_food",
+        "brand": "Auntie Anne's",
+        "brand:wikidata": "Q4822010",
+        "check_date": "2026-05-23",
+        "cuisine": "pretzel",
+        "drive_through": "no",
+        "indoor": "yes",
+        "level": "1",
+        "name": "Auntie Anne's",
+        "shop": "bakery",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10160815707,
+      "lat": 37.3249373,
+      "lon": -121.947287,
+      "tags": {
+        "amenity": "ice_cream",
+        "brand": "Cold Stone Creamery",
+        "brand:wikidata": "Q1094923",
+        "check_date": "2025-09-25",
+        "cuisine": "ice_cream",
+        "indoor": "yes",
+        "level": "0",
+        "name": "Cold Stone Creamery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10160883711,
+      "lat": 37.3252067,
+      "lon": -121.9472297,
+      "tags": {
+        "addr:unit": "2170",
+        "amenity": "cafe",
+        "check_date": "2025-02-17",
+        "cuisine": "bubble_tea",
+        "indoor": "yes",
+        "indoor_seating": "no",
+        "level": "1",
+        "name": "Lucky Tea",
+        "name:zh": "小确茶",
+        "outdoor_seating": "no",
+        "takeaway": "only",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10160911894,
+      "lat": 37.3248426,
+      "lon": -121.9472242,
+      "tags": {
+        "amenity": "fast_food",
+        "check_date": "2026-05-23",
+        "drive_through": "no",
+        "indoor": "yes",
+        "level": "1",
+        "name": "Tong Sui"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10160911895,
+      "lat": 37.3254993,
+      "lon": -121.946732,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95050-6709",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "1015",
+        "branch": "Valley Fair - CA",
+        "brand": "Gap",
+        "brand:wikidata": "Q420822",
+        "clothes": "babies;children;underwear",
+        "clothes:babies": "yes",
+        "clothes:children": "yes",
+        "clothes:underwear": "yes",
+        "indoor": "yes",
+        "level": "0",
+        "name": "Gap",
+        "opening_hours": "Mo-Sa 10:00-21:00; Su 11:00-20:00",
+        "phone": "+1 408-246-3582",
+        "ref": "138",
+        "shop": "clothes",
+        "website": "https://stores.gap.com.prod.rioseo.com/ca/santaclara/gap-138.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10160932449,
+      "lat": 37.325087,
+      "lon": -121.9471244,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "Ste 1155",
+        "amenity": "cafe",
+        "cuisine": "coffee_shop;tea",
+        "fixme": "brand",
+        "indoor": "yes",
+        "internet_access": "yes",
+        "level": "0",
+        "name": "Capital One 360 Cafe",
+        "opening_hours": "Mo-Sa 10:00-21:00; Su 11:00-20:00",
+        "phone": "+1-408-367-1717",
+        "website": "https://www.capitalone.com/local/",
+        "website:menu": "https://www.capitalone.com/local/food-and-beverage/",
+        "wikidata": "Q139860979"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10160933979,
+      "lat": 37.3251856,
+      "lon": -121.9470513,
+      "tags": {
+        "amenity": "fast_food",
+        "cuisine": "japanese",
+        "drive_through": "no",
+        "indoor": "yes",
+        "level": "1",
+        "name": "Kajiken",
+        "website": "https://www.roosterandrice.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10160936381,
+      "lat": 37.3252317,
+      "lon": -121.9469776,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2025-09-25",
+        "indoor": "yes",
+        "level": "1",
+        "name": "Stick & Wok",
+        "outdoor_seating": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10693991719,
+      "lat": 37.3206458,
+      "lon": -121.9504251,
+      "tags": {
+        "amenity": "fast_food",
+        "cuisine": "nepalese",
+        "level": "0",
+        "name": "The Everest Momo",
+        "outdoor_seating": "yes",
+        "street_vendor": "yes",
+        "takeaway": "yes",
+        "toilets": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10694025847,
+      "lat": 37.3158241,
+      "lon": -121.9497829,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "1505",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "South Winchester Boulevard",
+        "amenity": "fast_food",
+        "cuisine": "mexican",
+        "level": "0",
+        "name": "Un Poquito Mas (Food Truck)",
+        "phone": "+1 408-791-5815",
+        "takeaway": "yes",
+        "toilets": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11149641915,
+      "lat": 37.3245468,
+      "lon": -121.946725,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Eataly",
+        "brand:wikidata": "Q3046645",
+        "level": "0",
+        "name": "Caffè Lavazza",
+        "opening_hours": "08:30-22:00",
+        "operator": "Eataly",
+        "website": "https://www.eataly.com/us_en/stores/silicon-valley/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11149641917,
+      "lat": 37.3245785,
+      "lon": -121.9467251,
+      "tags": {
+        "amenity": "restaurant",
+        "brand": "Eataly",
+        "check_date": "2026-05-23",
+        "cuisine": "italian",
+        "level": "2",
+        "name": "Terra",
+        "operator": "Eataly",
+        "origin": "italian",
+        "website": "https://www.eataly.com/us_en/stores/silicon-valley/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11149641918,
+      "lat": 37.324579,
+      "lon": -121.9466786,
+      "tags": {
+        "amenity": "restaurant",
+        "brand": "Eataly",
+        "cuisine": "pizza;pasta",
+        "level": "1",
+        "name": "La Pizza & La Pasta",
+        "operator": "Eataly",
+        "origin": "italian",
+        "website": "https://www.eataly.com/us_en/stores/silicon-valley/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11149641919,
+      "lat": 37.3245481,
+      "lon": -121.9466927,
+      "tags": {
+        "amenity": "ice_cream",
+        "brand": "Eataly",
+        "check_date": "2026-05-23",
+        "level": "0",
+        "name": "Il Gelato",
+        "opening_hours": "10:00-22:00",
+        "operator": "Eataly",
+        "origin": "italian",
+        "website": "https://www.eataly.com/us_en/stores/silicon-valley/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11149641921,
+      "lat": 37.3245485,
+      "lon": -121.9466787,
+      "tags": {
+        "amenity": "fast_food",
+        "brand": "Eataly",
+        "cuisine": "pizza",
+        "level": "0",
+        "name": "Pizza Alla Pala",
+        "opening_hours": "Mo-Th 11:00-22:00; Fr-Su 10:00-22:00",
+        "operator": "Eataly",
+        "origin": "italian",
+        "website": "https://www.eataly.com/us_en/stores/silicon-valley/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11276785114,
+      "lat": 37.3240027,
+      "lon": -121.9517505,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Must Be Thai"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11777311375,
+      "lat": 37.3241858,
+      "lon": -121.9459596,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2026-05-23",
+        "cuisine": "korean",
+        "level": "1",
+        "name": "Baekjeong"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11777311376,
+      "lat": 37.3241817,
+      "lon": -121.9458104,
+      "tags": {
+        "addr:city": "San Jose",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "1820",
+        "amenity": "restaurant",
+        "check_date": "2026-09-27",
+        "level": "0",
+        "name": "King's Fish House",
+        "opening_hours": "Mo-Th,Su 11:00-22:00; Fr-Sa 11:00-23:00",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+1 669-699-3474",
+        "website": "https://www.kingsfishhouse.com/sanjose",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11777311377,
+      "lat": 37.3252489,
+      "lon": -121.9471759,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "2172",
+        "alt_name": "Marugame Seimen",
+        "amenity": "fast_food",
+        "branch": "Valley Fair",
+        "brand": "Marugame Seimen",
+        "brand:wikidata": "Q10877253",
+        "check_date": "2026-05-23",
+        "cuisine": "noodle",
+        "drive_through": "no",
+        "level": "1",
+        "name": "Marugame Udon",
+        "opening_hours": "Mo-Su 10:30-21:00",
+        "takeaway": "yes",
+        "website": "https://www.marugameudon.com/locations/valley-fair/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11927539337,
+      "lat": 37.325865,
+      "lon": -121.945824,
+      "tags": {
+        "brand": "Vans",
+        "brand:wikidata": "Q1135366",
+        "level": "1",
+        "name": "Vans",
+        "opening_hours": "Mo-Sa 10:00-21:00; Su 11:00-20:00",
+        "shop": "shoes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11927539338,
+      "lat": 37.3255954,
+      "lon": -121.9457509,
+      "tags": {
+        "brand": "Pandora",
+        "brand:wikidata": "Q2241604",
+        "level": "1",
+        "name": "Pandora",
+        "shop": "jewelry"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11927575813,
+      "lat": 37.3253887,
+      "lon": -121.9465193,
+      "tags": {
+        "brand": "Shoe Palace",
+        "brand:wikidata": "Q105046966",
+        "level": "1",
+        "name": "Shoe Palace",
+        "shop": "shoes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11927575815,
+      "lat": 37.3249107,
+      "lon": -121.9457578,
+      "tags": {
+        "brand": "Anthropologie",
+        "brand:wikidata": "Q4773903",
+        "check_date": "2026-09-20",
+        "clothes": "women",
+        "level": "1",
+        "name": "Anthropologie",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11927575817,
+      "lat": 37.3253729,
+      "lon": -121.9457286,
+      "tags": {
+        "check_date": "2026-05-23",
+        "clothes": "underwear;women",
+        "level": "1",
+        "name": "Honey Birdette",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11927575818,
+      "lat": 37.3254004,
+      "lon": -121.9457654,
+      "tags": {
+        "brand": "Zales",
+        "brand:wikidata": "Q8065305",
+        "check_date": "2026-05-23",
+        "level": "1",
+        "name": "Zales",
+        "official_name": "Zales The Diamond Store",
+        "shop": "jewelry"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11927575819,
+      "lat": 37.3249456,
+      "lon": -121.9468167,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2026-05-23",
+        "cuisine": "mexican",
+        "level": "1",
+        "name": "Tacomania"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11927608233,
+      "lat": 37.3240767,
+      "lon": -121.946813,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95128",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "1860",
+        "amenity": "restaurant",
+        "cuisine": "steak_house",
+        "level": "0;1",
+        "name": "Mastro's",
+        "website": "https://www.mastrosrestaurants.com/location/santa-clara/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11927617747,
+      "lat": 37.3246688,
+      "lon": -121.9463262,
+      "tags": {
+        "brand": "H&M",
+        "brand:wikidata": "Q188326",
+        "check_date": "2026-05-23",
+        "level": "1",
+        "name": "H&M",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11955867617,
+      "lat": 37.3246842,
+      "lon": -121.9461312,
+      "tags": {
+        "check_date": "2026-09-20",
+        "level": "0",
+        "name": "Golden Goose",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11955867619,
+      "lat": 37.3247267,
+      "lon": -121.9464952,
+      "tags": {
+        "check_date": "2026-09-20",
+        "level": "0",
+        "name": "Rag & Bone",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11955871106,
+      "lat": 37.3253382,
+      "lon": -121.9468476,
+      "tags": {
+        "brand": "Lush",
+        "brand:wikidata": "Q1585448",
+        "level": "0",
+        "name": "Lush",
+        "shop": "cosmetics"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11955871107,
+      "lat": 37.3253926,
+      "lon": -121.9466361,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "1141",
+        "branch": "Valley Fair - CA",
+        "brand": "Banana Republic",
+        "brand:wikidata": "Q806085",
+        "clothes": "men;women",
+        "level": "0",
+        "name": "Banana Republic",
+        "opening_hours": "Mo-Sa 10:00-21:00; Su 11:00-20:00",
+        "phone": "+1 408-260-4760",
+        "ref": "8024",
+        "shop": "clothes",
+        "website": "https://stores.bananarepublic.gap.com.prod.rioseo.com/ca/santaclara/banana-republic-8024.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11955871108,
+      "lat": 37.3254163,
+      "lon": -121.9462254,
+      "tags": {
+        "brand": "Lululemon",
+        "brand:wikidata": "Q6702957",
+        "clothes": "men;women",
+        "level": "0",
+        "name": "Lululemon",
+        "official_name": "Lululemon Athletica",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11955871113,
+      "lat": 37.3252737,
+      "lon": -121.9457258,
+      "tags": {
+        "brand": "Club Monaco",
+        "brand:wikidata": "Q2979949",
+        "level": "0",
+        "name": "Club Monaco",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11955871116,
+      "lat": 37.3246363,
+      "lon": -121.9458442,
+      "tags": {
+        "brand": "Tiffany & Company",
+        "brand:wikidata": "Q1066858",
+        "level": "0",
+        "name": "Tiffany & Company",
+        "official_name": "Tiffany & Co.",
+        "opening_hours": "Mo,Th-Sa 10:00-21:00; Su 11:00-19:00; Tu,We 10:00-18:00",
+        "shop": "jewelry"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11956177463,
+      "lat": 37.3261107,
+      "lon": -121.9456116,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Matcha Cafe Maiko",
+        "brand:wikidata": "Q113528897",
+        "cuisine": "tea",
+        "level": "1",
+        "name": "Matcha Cafe Maiko",
+        "outdoor_seating": "no",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11956177465,
+      "lat": 37.3257593,
+      "lon": -121.9456142,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Blue Bottle Coffee",
+        "brand:en": "Blue Bottle Coffee",
+        "brand:ja": "ブルーボトルコーヒー",
+        "brand:wikidata": "Q4928917",
+        "cuisine": "coffee_shop",
+        "drive_through": "no",
+        "level": "1",
+        "name": "Blue Bottle Coffee",
+        "name:en": "Blue Bottle Coffee",
+        "name:ja": "ブルーボトルコーヒー",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11956177467,
+      "lat": 37.3258886,
+      "lon": -121.9454482,
+      "tags": {
+        "brand": "Abercrombie & Fitch",
+        "brand:wikidata": "Q319344",
+        "clothes": "men;women",
+        "level": "1",
+        "name": "Abercrombie & Fitch",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11956177468,
+      "lat": 37.3260699,
+      "lon": -121.9454682,
+      "tags": {
+        "brand": "Pop Mart",
+        "brand:wikidata": "Q97180096",
+        "level": "1",
+        "name": "Pop Mart",
+        "shop": "toys"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11988990827,
+      "lat": 37.3263639,
+      "lon": -121.945697,
+      "tags": {
+        "alt_name": "Soma Intimates",
+        "brand": "Soma",
+        "brand:wikidata": "Q69882213",
+        "clothes": "underwear;women",
+        "level": "1",
+        "name": "Soma",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11988990828,
+      "lat": 37.3263363,
+      "lon": -121.9452797,
+      "tags": {
+        "brand": "Aerie",
+        "brand:wikidata": "Q25351619",
+        "clothes": "women",
+        "level": "1",
+        "name": "Aerie",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11988990829,
+      "lat": 37.3262879,
+      "lon": -121.9449949,
+      "tags": {
+        "addr:city": "Santa Clara",
+        "addr:housenumber": "2855",
+        "addr:postcode": "95050",
+        "addr:state": "CA",
+        "addr:street": "Stevens Creek Boulevard",
+        "addr:unit": "B441",
+        "branch": "Westfield Valley Fair",
+        "brand": "JD Sports",
+        "brand:wikidata": "Q6108019",
+        "clothes": "sports",
+        "level": "1",
+        "name": "JD Sports",
+        "opening_hours": "Mo-Th 11:00-21:00; Fr-Sa 10:00-21:00; Su 11:00-20:00",
+        "phone": "+1 408-702-2648",
+        "ref": "1144",
+        "shop": "clothes",
+        "website": "https://stores.jdsports.com/ca/santaclara/westfield-valley-fair.html"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11988990830,
+      "lat": 37.3262531,
+      "lon": -121.9448172,
+      "tags": {
+        "amenity": "fast_food",
+        "cuisine": "hot_dog",
+        "drive_through": "no",
+        "level": "1",
+        "name": "Frank & Furter's Handcrafted Hot Dogs"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11988990831,
+      "lat": 37.3261679,
+      "lon": -121.9446614,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Hui Lau Shan",
+        "brand:en": "Hui Lau Shan",
+        "brand:wikidata": "Q5934913",
+        "brand:zh": "許留山",
+        "cuisine": "asian;dessert",
+        "level": "1",
+        "name": "Hui Lau Shan",
+        "name:en": "Hui Lau Shan",
+        "name:zh": "許留山",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989008298,
+      "lat": 37.3262531,
+      "lon": -121.9439774,
+      "tags": {
+        "amenity": "fast_food",
+        "brand": "Popeyes",
+        "brand:wikidata": "Q1330910",
+        "check_date": "2026-07-02",
+        "cuisine": "chicken",
+        "level": "1",
+        "name": "Popeyes",
+        "official_name": "Popeyes Louisiana Kitchen",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989008299,
+      "lat": 37.326135,
+      "lon": -121.9440967,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-07-02",
+        "level": "1",
+        "name": "R&B Tea"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989172031,
+      "lat": 37.3260456,
+      "lon": -121.9436698,
+      "tags": {
+        "brand": "American Eagle Outfitters",
+        "brand:wikidata": "Q2842931",
+        "clothes": "men;women",
+        "level": "1",
+        "name": "American Eagle Outfitters",
+        "shop": "clothes",
+        "short_name": "American Eagle"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989172033,
+      "lat": 37.3258146,
+      "lon": -121.9434561,
+      "tags": {
+        "brand": "Zumiez",
+        "brand:wikidata": "Q8075252",
+        "level": "1",
+        "name": "Zumiez",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989172034,
+      "lat": 37.3257455,
+      "lon": -121.9434127,
+      "tags": {
+        "brand": "PacSun",
+        "brand:wikidata": "Q7121857",
+        "level": "1",
+        "name": "PacSun",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989172035,
+      "lat": 37.3256606,
+      "lon": -121.9433692,
+      "tags": {
+        "brand": "Hot Topic",
+        "brand:wikidata": "Q9294032",
+        "level": "1",
+        "name": "Hot Topic",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989172037,
+      "lat": 37.3255836,
+      "lon": -121.9431756,
+      "tags": {
+        "level": "1",
+        "name": "Sole & Laces",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989172038,
+      "lat": 37.3254349,
+      "lon": -121.9433359,
+      "tags": {
+        "level": "1",
+        "name": "Mainland Skate & Surf",
+        "shop": "shoes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989172039,
+      "lat": 37.3253207,
+      "lon": -121.943396,
+      "tags": {
+        "level": "1",
+        "name": "Fresh Society",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989204417,
+      "lat": 37.3259251,
+      "lon": -121.9443787,
+      "tags": {
+        "amenity": "fast_food",
+        "cuisine": "donut",
+        "drive_through": "no",
+        "level": "1",
+        "name": "Mochill Mochi Donuts"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989204418,
+      "lat": 37.3259125,
+      "lon": -121.9442617,
+      "tags": {
+        "brand": "Pandora",
+        "brand:wikidata": "Q2241604",
+        "level": "1",
+        "name": "Pandora",
+        "shop": "jewelry"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989204420,
+      "lat": 37.3259067,
+      "lon": -121.9440299,
+      "tags": {
+        "brand": "Lids",
+        "brand:wikidata": "Q19841609",
+        "clothes": "hats",
+        "level": "1",
+        "name": "Lids",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989204422,
+      "lat": 37.3258174,
+      "lon": -121.9437472,
+      "tags": {
+        "level": "1",
+        "name": "Q",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989204423,
+      "lat": 37.3253993,
+      "lon": -121.9437639,
+      "tags": {
+        "brand": "Uniqlo",
+        "brand:wikidata": "Q26070",
+        "level": "1",
+        "name": "Uniqlo",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989345591,
+      "lat": 37.3256032,
+      "lon": -121.9447285,
+      "tags": {
+        "brand": "Victoria's Secret",
+        "brand:wikidata": "Q332477",
+        "clothes": "underwear;women",
+        "level": "1",
+        "name": "Victoria's Secret",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989345592,
+      "lat": 37.3256013,
+      "lon": -121.9449706,
+      "tags": {
+        "brand": "Bath & Body Works",
+        "brand:wikidata": "Q810773",
+        "level": "1",
+        "name": "Bath & Body Works",
+        "shop": "cosmetics"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989345593,
+      "lat": 37.3255986,
+      "lon": -121.945231,
+      "tags": {
+        "level": "1",
+        "name": "Hansen's Comfort Shoes",
+        "shop": "shoes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989345594,
+      "lat": 37.3255989,
+      "lon": -121.9453342,
+      "tags": {
+        "brand": "Dr. Martens",
+        "brand:wikidata": "Q1126126",
+        "level": "1",
+        "name": "Dr. Martens",
+        "shop": "shoes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989345595,
+      "lat": 37.3257046,
+      "lon": -121.9454464,
+      "tags": {
+        "brand": "Aerie",
+        "brand:wikidata": "Q25351619",
+        "clothes": "women",
+        "level": "1",
+        "name": "Aerie",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989345596,
+      "lat": 37.3258071,
+      "lon": -121.9454547,
+      "tags": {
+        "brand": "Clarks",
+        "brand:wikidata": "Q1095857",
+        "check_date": "2026-09-20",
+        "level": "1",
+        "name": "Clarks",
+        "shop": "shoes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989345597,
+      "lat": 37.3260352,
+      "lon": -121.9451762,
+      "tags": {
+        "brand": "Hollister",
+        "brand:wikidata": "Q1257477",
+        "level": "1",
+        "name": "Hollister",
+        "official_name": "Hollister Co.",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989345600,
+      "lat": 37.3260021,
+      "lon": -121.9447564,
+      "tags": {
+        "brand": "Journeys",
+        "brand:wikidata": "Q61994838",
+        "level": "1",
+        "name": "Journeys",
+        "shop": "shoes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989345602,
+      "lat": 37.3259344,
+      "lon": -121.944482,
+      "tags": {
+        "level": "1",
+        "name": "Valliani Jewelers",
+        "shop": "jewelry"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702581,
+      "lat": 37.3254932,
+      "lon": -121.9454109,
+      "tags": {
+        "amenity": "ice_cream",
+        "brand": "Pinkberry",
+        "brand:wikidata": "Q2904053",
+        "cuisine": "frozen_yogurt",
+        "level": "1",
+        "name": "Pinkberry",
+        "outdoor_seating": "no",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702582,
+      "lat": 37.3252189,
+      "lon": -121.9454679,
+      "tags": {
+        "amenity": "cafe",
+        "check_date": "2026-09-20",
+        "cuisine": "bubble_tea",
+        "level": "1",
+        "name": "Pink Pink Tea Shoppe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702584,
+      "lat": 37.3250784,
+      "lon": -121.9454536,
+      "tags": {
+        "brand": "Fabletics",
+        "brand:wikidata": "Q16992933",
+        "check_date": "2026-09-20",
+        "clothes": "women",
+        "level": "1",
+        "name": "Fabletics",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702585,
+      "lat": 37.3249333,
+      "lon": -121.9452313,
+      "tags": {
+        "brand": "Free People",
+        "brand:wikidata": "Q5499945",
+        "clothes": "women",
+        "level": "1",
+        "name": "Free People",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702586,
+      "lat": 37.3249627,
+      "lon": -121.944721,
+      "tags": {
+        "level": "1",
+        "name": "Blvck Paris",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702587,
+      "lat": 37.3249779,
+      "lon": -121.9442191,
+      "tags": {
+        "clothes": "men",
+        "level": "1",
+        "name": "Bossini",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702589,
+      "lat": 37.325364,
+      "lon": -121.9444957,
+      "tags": {
+        "brand": "Cotton On",
+        "brand:wikidata": "Q5175717",
+        "level": "1",
+        "name": "Cotton On",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702590,
+      "lat": 37.3246454,
+      "lon": -121.9453139,
+      "tags": {
+        "clothes": "women",
+        "level": "1",
+        "name": "FM2050 Women's",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702591,
+      "lat": 37.3252189,
+      "lon": -121.9442734,
+      "tags": {
+        "brand": "Foot Locker",
+        "brand:wikidata": "Q63335",
+        "level": "1",
+        "name": "Foot Locker",
+        "shop": "shoes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702592,
+      "lat": 37.3253595,
+      "lon": -121.9446269,
+      "tags": {
+        "clothes": "men",
+        "level": "1",
+        "name": "Nokwal",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702594,
+      "lat": 37.3246499,
+      "lon": -121.9445157,
+      "tags": {
+        "brand": "Urban Outfitters",
+        "brand:wikidata": "Q3552193",
+        "level": "1",
+        "name": "Urban Outfitters",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702597,
+      "lat": 37.3254774,
+      "lon": -121.9444387,
+      "tags": {
+        "brand": "Banter by Piercing Pagoda",
+        "brand:wikidata": "Q108410448",
+        "level": "1",
+        "name": "Banter by Piercing Pagoda",
+        "shop": "jewelry"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702598,
+      "lat": 37.3253482,
+      "lon": -121.9443532,
+      "tags": {
+        "brand": "Lovisa",
+        "brand:wikidata": "Q106298409",
+        "level": "1",
+        "name": "Lovisa",
+        "shop": "jewelry"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989702599,
+      "lat": 37.3254254,
+      "lon": -121.9450225,
+      "tags": {
+        "brand": "Zara",
+        "brand:wikidata": "Q147662",
+        "check_date": "2026-09-20",
+        "level": "0;1",
+        "name": "Zara",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989746200,
+      "lat": 37.3263515,
+      "lon": -121.9456607,
+      "tags": {
+        "alt_name": "Yves Saint Laurent",
+        "brand": "Saint Laurent",
+        "brand:wikidata": "Q2282172",
+        "level": "0",
+        "name": "Saint Laurent",
+        "shop": "clothes",
+        "short_name": "YSL"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989746201,
+      "lat": 37.3263142,
+      "lon": -121.9453683,
+      "tags": {
+        "brand": "Balenciaga",
+        "brand:wikidata": "Q1530892",
+        "level": "0",
+        "name": "Balenciaga",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989746202,
+      "lat": 37.3260877,
+      "lon": -121.9454895,
+      "tags": {
+        "brand": "Cartier",
+        "brand:wikidata": "Q538587",
+        "check_date": "2026-09-20",
+        "level": "0",
+        "name": "Cartier",
+        "shop": "jewelry"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989746204,
+      "lat": 37.3255903,
+      "lon": -121.9447863,
+      "tags": {
+        "brand": "Intimissimi",
+        "brand:wikidata": "Q305404",
+        "check_date": "2026-09-20",
+        "clothes": "underwear",
+        "level": "0",
+        "name": "Intimissimi",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989746205,
+      "lat": 37.3255725,
+      "lon": -121.9446427,
+      "tags": {
+        "brand": "J.Crew",
+        "brand:wikidata": "Q5370765",
+        "check_date": "2026-09-20",
+        "clothes": "men;women;children",
+        "level": "0",
+        "name": "J.Crew",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989746206,
+      "lat": 37.3255841,
+      "lon": -121.946141,
+      "tags": {
+        "level": "0",
+        "name": "Kicked Out",
+        "shop": "shoes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989746207,
+      "lat": 37.3255715,
+      "lon": -121.9446111,
+      "tags": {
+        "brand": "Lacoste",
+        "brand:wikidata": "Q309031",
+        "check_date": "2026-09-20",
+        "level": "0",
+        "name": "Lacoste",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989746208,
+      "lat": 37.3255788,
+      "lon": -121.9464452,
+      "tags": {
+        "brand": "The North Face",
+        "brand:wikidata": "Q152784",
+        "clothes": "outdoor",
+        "level": "0",
+        "name": "The North Face",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989746209,
+      "lat": 37.3255714,
+      "lon": -121.9463107,
+      "tags": {
+        "brand": "Wilsons Leather",
+        "brand:wikidata": "Q8023296",
+        "clothes": "men;women",
+        "level": "0",
+        "name": "Wilsons Leather",
+        "shop": "clothes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11989746211,
+      "lat": 37.3255873,
+      "lon": -121.9460055,
+      "tags": {
+        "check_date": "2026-09-20",
+        "level": "0",
+        "name": "Quay Australia",
+        "shop": "clothes"
+      }
+    }
+  ],
+  "digital_u_retrieved_at": "2026-12-09T02:38:09.436193+00:00",
+  "digital_u_provider": "https://maps.vk.com/osm/tools/overpass/api/interpreter"
+}

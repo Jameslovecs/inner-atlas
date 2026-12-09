@@ -1,20 +1,36 @@
-# Inner Atlas
+# Digital U
 
-**Your life, a little more connected.** A free personal memory workspace for places, notes, preferences, and source-backed recall. No account or API key required.
+Previously Inner Atlas. The existing URL, repository, and browser storage remain compatible.
+
+**Remember yourself. Find your kind of day.** A free personal decision helper: your evolving preferences + external place context → a short list you can understand → feedback from what you actually enjoyed. No account or API key required.
 
 **Live app:** https://inner-atlas.jamesbonds520.chatgpt.site  
 **Source:** https://github.com/Jameslovecs/inner-atlas
 
 ## Try it in two minutes
 
-1. Open the app and explore the clearly labeled fictional sample atlas.
-2. Ask **“What was that quiet Japanese place?”** and open the supporting memory.
-3. Choose **Import memories → Paste a note**, preview the record, then import. This replaces the sample data with your personal workspace.
-4. Add a real place, mark whether you visited, and rate it. Edit your preferences in **About me**.
-5. Optionally enable **AI search**. It downloads a model and searches by meaning entirely inside your browser.
-6. Use **Data & privacy → Export backup** regularly. Browser storage is not a cloud backup.
+1. Choose a few preferences in **Your Digital U**. Click **Remember my preferences** to keep them on this device.
+2. Search a mall or neighborhood, or choose **Try Valley Fair, California** for the included real-map snapshot.
+3. Choose what would make today better, your activities, time, radius, and budget. Click **Find my kind of place** to request current available map data.
+4. Inspect three matches: why they fit, what is unknown, and the original source. Add up to three stops and open the walking route in Google Maps.
+5. **Prepare research brief** previews a preference-shaped Maps/Xiaohongshu search and an editable brief for your browser assistant. **Add a finding** brings a sourced description back into the comparison.
+6. Save places. After a real visit, use **I’ve visited & loved it** or edit the memory and rating. Positive visits inform later matching. Export a backup in **Data & privacy**.
 
-## What works
+The goal is less time deciding and more enjoyable days. A match score is an explainable heuristic, not a promise of happiness, a verified review score, or an AI prediction. The product does not optimize engagement time.
+
+## Place discovery and personal decisions
+
+- Explicit, button-triggered destination lookup with Photon; no autocomplete traffic or device geolocation.
+- Bounded nearby OpenStreetMap queries through VK Maps Overpass. At most 160 source records per area; coverage is not exhaustive. Data retrieval time and provider database date are separate.
+- Matching uses activities, proximity, the day's aim, explicit interests, and positively rated visits. Prices, opening status, quietness, queues, and missing accessibility/diet information stay unknown.
+- Vegetarian data does not count as verified vegan availability. Limited dietary options and known accessibility conflicts are shown as cautions.
+- Sources can change. Refresh discovery to query the provider again after the one-hour session cache expires; new areas have separate cache entries. It does not monitor places in the background.
+- A dated Valley Fair dataset ships with the app so anyone can try matching even if external services are down. It is real OSM data, clearly labeled as a snapshot, never presented as live reviews. See [DATA_LICENSE.md](DATA_LICENSE.md).
+- Maps directions follow the chosen stop order; straight-line distances are not walking routes. No route optimization, live travel time, opening-hours evaluation, or bookings.
+- Shared findings keep their source link and unverified text. Missing coordinates remain missing; the app will not invent distance or directions. Shared findings have their own result filter.
+- Saving preferences or a discovered place starts a personal workspace without copying the old fictional memory demo. Existing personal workspaces are preserved.
+
+## Memory workspace
 
 - Create, edit, search, filter, sort, and delete up to 1,000 memories.
 - Keep visits, saved places, reservations, and notes distinct; ratings are explicit.
@@ -27,13 +43,15 @@
 - Export and restore a versioned JSON backup including preferences.
 - Responsive desktop/mobile UI, keyboard controls, native modal focus management, empty states, error handling, and reduced-motion support.
 
-## What this release does not do
+## Current limits
 
-This is a usable local-first release, **not a generative chatbot or an automatic Google sync service**. Answers are assembled from retrieved records using transparent logic. Optional AI improves retrieval, not prose generation.
+Place matching and evidence-backed answers use transparent local logic. Optional MiniLM AI improves memory retrieval, not prose generation. There is no generative chatbot or autonomous background browser in this release.
+
+Xiaohongshu integration is an explicit search/research handoff plus pasted findings, not account access or automatic scraping. The generated brief permits read-only research and requires a separate approval for external writes or purchases. Digital U itself does not execute those actions. No ad network, sponsor dashboard, payment flow, or campaign delivery is enabled.
 
 There is no live Gmail/Drive OAuth connection, background sync, cloud storage, cross-device sync, current Places ratings, live reservations, PDF/DOCX parsing, or full Google Takeout ZIP extraction. Imported location estimates and saved places need human review. Suggested Google Maps searches are not independently verified business recommendations.
 
-The initial assistant is optimized for English. Keyword retrieval covers all records; semantic retrieval covers the most recently added 200 and the first 1,500 characters per record. Up to 20 conversation turns stay in memory until navigation/reload. Semantic search is opt-in each session; model assets may remain cached.
+The memory assistant is optimized for English. Keyword retrieval covers all records; semantic retrieval covers the most recently added 200 and the first 1,500 characters per record. Up to 20 conversation turns stay in memory until navigation/reload. Semantic search is opt-in each session; model assets may remain cached.
 
 ## Local development
 
@@ -49,7 +67,7 @@ npm run dev
 Open the URL Vite prints. No `.env` file, API key, database, or paid service is needed.
 
 ```sh
-npm test          # importer, validation, backup, and assistant regression tests
+npm test          # 50 importer, decision, source, backup, and recall tests
 npm run build    # strict TypeScript + production build
 npm run preview  # serve the production build
 npm audit        # dependency audit
@@ -64,6 +82,16 @@ The initial public deployment uses Sites. `.openai/hosting.json` contains the de
 For GitHub Pages, enable Pages in repository Settings and use a GitHub Actions static deployment that runs `npm ci`, `npm test`, and `npm run build`, uploads `dist` with `actions/upload-pages-artifact`, and deploys with `actions/deploy-pages`. No provider secret is required beyond the workflow-scoped GitHub token. Do not commit `dist` or user backups.
 
 The build externalizes the pinned ONNX WASM runtime to its official npm distribution on jsDelivr. This prevents a >25 MiB binary from exceeding static-host asset limits. The model comes from Hugging Face. Neither receives memory text. Ordinary local search remains available if either service fails.
+
+## Free discovery providers and configuration
+
+`public/discovery-config.json` contains public HTTPS endpoint URLs and two kill switches, `geocoderEnabled` and `placesEnabled`. There are no keys. It loads once per page load and is copied to `dist/`. Replace the endpoints with compatible providers before scaling; redeploy or refresh after configuration changes. Failed configuration disables external discovery while the example and local memories continue working.
+
+Photon's [public demo policy](https://github.com/komoot/photon) permits very occasional project searches, not a large commercial application's traffic. This release uses explicit searches only, a 2.5-second client throttle, and an in-memory 24-hour destination cache. This is not a server-enforced global quota. Before marketing or ad-scale traffic, use a self-hosted or contracted geocoder and confirm its usage terms. No paid option has been enabled.
+
+VK Maps is listed as allowing project use in the [OSM public instance directory](https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances). Requests are bounded to 300–2,500 meters, 160 records, and a 20-second query budget; equivalent place requests are cached in memory for one hour. The public service has no application SLA. Requests are GET because tested public POST paths were unreliable. No automatic retry loops or requests to the restricted main OSM Overpass instance are used. Private.coffee was evaluated but returned intermittent server errors, so it is not the default provider.
+
+Only the typed destination goes to Photon; only the selected area and fixed place categories go to VK Maps. Preferences and saved memory text are never included in these API calls. Opening an external research link sends the displayed query, including up to two selected preferences, to its named service. The full research brief is shared only if the visitor copies/pastes it elsewhere. No background sharing occurs.
 
 ## Import guide
 
@@ -92,7 +120,8 @@ Fields: `kind` = `place` or `note`; `status` = `visited`, `saved`, `reservation`
 ## Privacy and security
 
 - Records and preferences are stored in IndexedDB on the visitor’s device. They are never stored in this public repository or uploaded to an application server.
-- No analytics, advertising, remote fonts, third-party photo requests, or automatic Google sign-in.
+- No analytics, ad network, remote fonts, third-party photo requests, or automatic Google sign-in.
+- Place searches make explicit public-provider requests; the providers receive the requested area/query, IP, and normal HTTP metadata. The in-product copy and research preview disclose the boundary.
 - AI is opt-in. Hugging Face and jsDelivr receive normal asset download requests (including the visitor’s IP). Text inference happens locally in a Worker.
 - Map tiles load only after a click. OpenStreetMap receives tile area requests and the visitor’s IP. Opening Google Maps sends the chosen place/search query to Google.
 - Hosting providers receive standard requests for the public application files.
@@ -110,7 +139,10 @@ Fields: `kind` = `place` or `note`; `status` = `visited`, `saved`, `reservation`
 - `src/semantic.worker.ts`: MiniLM embeddings and cosine similarity; no remote inference.
 - `src/storage.ts`: IndexedDB persistence and portable downloads.
 - `src/App.tsx`: workspace lifecycle, import review, record management, data controls.
-- `src/core.test.ts`: regression suite. `.github/workflows/ci.yml` runs tests, build, and audit.
+- `src/DiscoveryPanel.tsx`: destination, desired day, preferences, matches, outing, and research handoff.
+- `src/discovery.ts`: explainable fit scoring, distance estimates, safe findings, source preservation, and route links.
+- `src/places.ts`: configurable providers, bounded query generation, validation, caching, cancellation, and timeouts.
+- `src/core.test.ts` and `src/discovery.test.ts`: regression suite. `.github/workflows/ci.yml` runs tests, build, and audit.
 
 ## Next integrations
 
@@ -120,4 +152,4 @@ Official references: [Maps URLs](https://developers.google.com/maps/documentatio
 
 ## License
 
-MIT for this project. Dependencies and model weights retain their own licenses. The bundled fictional records and original SVG illustrations are included under the project license. OpenStreetMap attribution remains visible in the map.
+MIT for this project. Dependencies and model weights retain their own licenses. The bundled fictional records and original SVG illustrations are included under the project license. OpenStreetMap attribution remains visible in the map and discovery results. The example place dataset retains ODbL, described in [DATA_LICENSE.md](DATA_LICENSE.md).

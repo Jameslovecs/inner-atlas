@@ -1,0 +1,6 @@
+{
+  "geocoder": "https://photon.komoot.io/api/",
+  "places": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+  "geocoderEnabled": true,
+  "placesEnabled": true
+}

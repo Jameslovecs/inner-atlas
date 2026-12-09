@@ -37,18 +37,20 @@ import { ImportPanel } from "./ImportPanel";
 import { MemoryEditor } from "./MemoryEditor";
 import { AssistantPanel } from "./AssistantPanel";
 import { Profile } from "./Profile";
+import { Discovery } from "./DiscoveryPanel";
 import { MapView } from "./MapView";
-type Page = "memories" | "map" | "assistant" | "profile" | "data";
+type Page = "discover" | "memories" | "map" | "assistant" | "profile" | "data";
 const navItems: { id: Page; label: string; icon: typeof Map }[] = [
+  { id: "discover", label: "Find my kind of place", icon: Compass },
   { id: "memories", label: "My memories", icon: LayoutGrid },
   { id: "map", label: "My places", icon: Map },
-  { id: "assistant", label: "Ask my atlas", icon: Sparkles },
-  { id: "profile", label: "About me", icon: Heart },
+  { id: "assistant", label: "Ask my memories", icon: Sparkles },
+  { id: "profile", label: "My Digital U", icon: Heart },
 ];
 export default function App() {
   const [workspace, setWorkspace] = useState<Workspace | null>(null),
     [loadError, setLoadError] = useState(""),
-    [page, setPage] = useState<Page>("memories"),
+    [page, setPage] = useState<Page>("discover"),
     [mobileNav, setMobileNav] = useState(false),
     [importing, setImporting] = useState(false),
     [editing, setEditing] = useState<Memory | "new" | null>(null),
@@ -187,7 +189,7 @@ export default function App() {
         <div className="workspace-pill">
           <span className="avatar">{isDemo ? "S" : "Y"}</span>
           <span>
-            {isDemo ? "The sample atlas" : "Your personal atlas"}
+            {isDemo ? "Explore Digital U" : "Your Digital U"}
             <small>
               {isDemo ? "A little look around" : "Private to this browser"}
             </small>
@@ -286,10 +288,14 @@ export default function App() {
           <div className="page-intro">
             <div>
               <span className="eyebrow">
-                A PERSONAL ATLAS, BUILT A LITTLE AT A TIME
+                YOUR DIGITAL SELF, OUT IN THE WORLD
               </span>
               <h1>
-                {page === "memories" ? (
+                {page === "discover" ? (
+                  <>
+                    A little more <em>your kind of day.</em>
+                  </>
+                ) : page === "memories" ? (
                   <>
                     A little more <em>you.</em>
                   </>
@@ -312,15 +318,17 @@ export default function App() {
                 )}
               </h1>
               <p>
-                {page === "memories"
-                  ? "The places, moments, and small things that make up your world."
-                  : page === "map"
-                    ? "A familiar corner. A new city. A place you want to come back to."
-                    : page === "profile"
-                      ? "Make room for who you are, and who you’re becoming."
-                      : page === "assistant"
-                        ? "Connect the dots in the things you’ve chosen to remember."
-                        : "Bring your memories in. Take them with you. You’re in control."}
+                {page === "discover"
+                  ? "Remember what makes you happy. Find your next good choice."
+                  : page === "memories"
+                    ? "The places, moments, and small things that make up your world."
+                    : page === "map"
+                      ? "A familiar corner. A new city. A place you want to come back to."
+                      : page === "profile"
+                        ? "Make room for who you are, and who you’re becoming."
+                        : page === "assistant"
+                          ? "Connect the dots in the things you’ve chosen to remember."
+                          : "Bring your memories in. Take them with you. You’re in control."}
               </p>
             </div>
             {page === "memories" && (
@@ -333,7 +341,7 @@ export default function App() {
               </button>
             )}
           </div>
-          {isDemo && (
+          {isDemo && page !== "discover" && (
             <div className="demo-banner">
               <span className="demo-icon">
                 <Compass size={21} />
@@ -349,6 +357,53 @@ export default function App() {
                 Start my atlas
               </button>
             </div>
+          )}
+          {page === "discover" && (
+            <Discovery
+              memories={memories}
+              preferences={preferences}
+              isDemo={isDemo}
+              onProfile={() => go("profile")}
+              onOpenMemory={setEditing}
+              onPreferences={(p) =>
+                commit((w) => ({ ...personal(w), preferences: p }))
+              }
+              onSaveMemory={(m, p) =>
+                commit((w) => {
+                  const base = personal(w);
+                  const existing = base.memories.find(
+                    (x) =>
+                      x.kind === "place" &&
+                      x.title.toLowerCase() === m.title.toLowerCase() &&
+                      x.city === m.city,
+                  );
+                  if (existing)
+                    return {
+                      ...base,
+                      preferences: p,
+                      memories: base.memories.map((x) =>
+                        x.id === existing.id && m.status === "visited"
+                          ? {
+                              ...x,
+                              status: m.status,
+                              feeling: m.feeling,
+                              date: m.date || x.date,
+                            }
+                          : x,
+                      ),
+                    };
+                  if (base.memories.length >= MAX_MEMORIES)
+                    throw new Error(
+                      "Your memories have reached the 1,000-record limit.",
+                    );
+                  return {
+                    ...base,
+                    preferences: p,
+                    memories: [...base.memories, m],
+                  };
+                })
+              }
+            />
           )}
           {page === "memories" && (
             <>
@@ -567,7 +622,7 @@ export default function App() {
               onOpen={setEditing}
               onSave={(p) =>
                 commit(
-                  (w) => ({ ...w, preferences: p }),
+                  (w) => ({ ...personal(w), preferences: p }),
                   "Preferences saved on this device.",
                 )
               }
@@ -686,9 +741,11 @@ export default function App() {
                     <p>
                       Enabling AI downloads model files from Hugging Face and
                       the runtime from jsDelivr. Loading the map requests
-                      OpenStreetMap tiles. Opening Google Maps sends your search
-                      query to Google. Hosting providers receive normal website
-                      requests. Your saved notes are not sent to these services.
+                      OpenStreetMap tiles. Discovery sends only your
+                      destination/area to Photon and VK Maps. Search handoffs
+                      send the displayed query to Google or Xiaohongshu. Hosting
+                      providers receive normal website requests. Your saved
+                      notes are not sent to these services.
                     </p>
                   </div>
                   <div>
@@ -701,12 +758,13 @@ export default function App() {
                     </p>
                   </div>
                   <div>
-                    <h3>A clear first release</h3>
+                    <h3>Know what’s connected</h3>
                     <p>
                       Google integrations use file imports and Maps links. Live
-                      Gmail/Drive sync, current restaurant ratings, PDF reading,
-                      and generative chat are not included. AI search is
-                      optional, with readable evidence-based answers.
+                      Gmail/Drive sync, current restaurant ratings, automatic
+                      Xiaohongshu browsing, purchases, and generative chat are
+                      not included. AI search is optional, with readable
+                      evidence-based answers.
                     </p>
                   </div>
                 </div>
@@ -738,7 +796,7 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Inner Atlas v1.0 · Source & setup guide
+                  Digital U v2.0 · Source & setup guide
                 </a>
                 <span>Free to use. No subscriptions or API keys.</span>
               </p>
@@ -746,7 +804,7 @@ export default function App() {
           )}
           <footer className="page-footer">
             <Brand small />
-            <span>A little less searching. A little more remembering.</span>
+            <span>A little less searching. A little more living.</span>
             <span>Built around you.</span>
           </footer>
         </main>

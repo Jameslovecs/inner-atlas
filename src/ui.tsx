@@ -20,7 +20,7 @@ export function Brand({ small = false }: { small?: boolean }) {
       </svg>
       {!small && (
         <span>
-          inner atlas<span className="brand-dot">.</span>
+          digital u<span className="brand-dot">.</span>
         </span>
       )}
     </span>

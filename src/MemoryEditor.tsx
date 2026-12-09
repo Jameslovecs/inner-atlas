@@ -76,6 +76,13 @@ export function MemoryEditor({
                 ...m,
                 id: memory?.id || m.id,
                 createdAt: memory?.createdAt || m.createdAt,
+                context: memory?.context
+                  ? {
+                      ...memory.context,
+                      updatedAt: new Date().toISOString(),
+                      reviewedAt: undefined,
+                    }
+                  : undefined,
               })
             )
               onClose();

@@ -1,4 +1,4 @@
-import type { Memory, Preferences, Workspace } from "./types";
+import type { ContextMeta, Memory, Preferences, Workspace } from "./types";
 export const MAX_MEMORIES = 1000;
 export const MAX_FILE_BYTES = 10 * 1024 * 1024;
 export function text(value: unknown, max = 10000): string {
@@ -110,6 +110,38 @@ export function normalizeMemory(
     createdAt: validDate(r.createdAt)
       ? text(r.createdAt, 100)
       : new Date().toISOString(),
+    ...(cleanContextMeta(r.context)
+      ? { context: cleanContextMeta(r.context) }
+      : {}),
+  };
+}
+export function cleanContextMeta(raw: unknown): ContextMeta | undefined {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+  const r = raw as Record<string, unknown>;
+  const categories = [
+    "background",
+    "work",
+    "goals",
+    "preferences",
+    "constraints",
+    "relationships",
+    "logistics",
+    "experiences",
+    "other",
+  ];
+  return {
+    category: categories.includes(String(r.category))
+      ? (r.category as ContextMeta["category"])
+      : "other",
+    sharing: ["reusable", "review", "private"].includes(String(r.sharing))
+      ? (r.sharing as ContextMeta["sharing"])
+      : "review",
+    state: r.state === "archived" ? "archived" : "active",
+    pinned: r.pinned === true,
+    updatedAt: validDate(r.updatedAt)
+      ? text(r.updatedAt, 100)
+      : new Date().toISOString(),
+    ...(validDate(r.reviewedAt) ? { reviewedAt: text(r.reviewedAt, 100) } : {}),
   };
 }
 export function fingerprint(m: Memory): string {

@@ -1,10 +1,25 @@
 # Digital U product thesis
 
-Digital U remembers a person so they can carry a useful digital version of themselves into the world. The purpose is to support decisions that improve their day. More remembered facts and more time in the app are not goals on their own.
+Digital U is a personal context layer that belongs to its user. People should not have to rebuild their identity, project background, constraints, and preferences every time they use a different AI. The durable asset is their well-managed context; the immediate output is a focused prompt they can take to the assistant they choose.
 
-The first useful decision is small and frequent: “I am going to this mall or neighborhood. Given what I like and the time I have, what should I do?” A visitor chooses an aim, sees a short list with reasons, makes an outing, and later records what they enjoyed. Their explicit preferences and feedback improve the next comparison. External context is refreshed separately and always carries provenance and uncertainty.
+The core loop is **capture once → keep current → select for a task → review → carry to any AI**. The input can be background, ongoing projects, a new life constraint, a preference, a document excerpt, or something learned from a decision. The product keeps provenance, freshness, scope, and user corrections visible.
 
-## The learning loop
+Place discovery is the first concrete decision use case on this foundation. The broader purpose is better decisions and happier days. More stored information and more time in the app are not success on their own.
+
+## What shipped
+
+A local context manager with categories, review dates, pins, private defaults, reversible archives, import review, and full backups. A prompt builder suggests relevant context, enforces a size budget, displays omissions, lets the visitor edit exact output, and copies or exports it without contacting a central AI. The current implementation uses transparent matching and compilation, not paid generation or automatic collection from all accounts.
+
+## Context-quality principles
+
+- New information should be easy to add without retelling the whole story.
+- Facts can expire, conflict, or be wrong. Keep source and review date, and make correction cheap.
+- Task relevance matters more than sending everything.
+- Keep private records excluded unless the user selects them for the specific prompt.
+- Let users change models without losing their context, and export the full vault in an open format.
+- Never promise that browser storage alone is an encrypted or synchronized account archive.
+
+## The decision learning loop
 
 1. Ask what would make today better; preferences can change with the situation.
 2. Retrieve a bounded set of real external options.
@@ -16,6 +31,9 @@ A wish list is not proof of enjoyment. Silence is not consent. Repeated visits a
 
 ## What to measure in a future opt-in pilot
 
+- Time and repeated explanation avoided when starting an AI conversation.
+- How often a generated prompt needs corrections or extra background.
+- Whether current, relevant context was used without exposing excluded details.
 - Time from intent to a chosen outing, with a target around two minutes.
 - Whether the user felt the shortlist understood their preferences.
 - Whether a completed outing made their day better, in their own rating.

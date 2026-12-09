@@ -38,11 +38,20 @@ import { MemoryEditor } from "./MemoryEditor";
 import { AssistantPanel } from "./AssistantPanel";
 import { Profile } from "./Profile";
 import { Discovery } from "./DiscoveryPanel";
+import { ContextStudio } from "./ContextStudio";
 import { MapView } from "./MapView";
-type Page = "discover" | "memories" | "map" | "assistant" | "profile" | "data";
+type Page =
+  | "context"
+  | "discover"
+  | "memories"
+  | "map"
+  | "assistant"
+  | "profile"
+  | "data";
 const navItems: { id: Page; label: string; icon: typeof Map }[] = [
+  { id: "context", label: "Context & prompts", icon: BookOpen },
   { id: "discover", label: "Find my kind of place", icon: Compass },
-  { id: "memories", label: "My memories", icon: LayoutGrid },
+  { id: "memories", label: "Places & notes", icon: LayoutGrid },
   { id: "map", label: "My places", icon: Map },
   { id: "assistant", label: "Ask my memories", icon: Sparkles },
   { id: "profile", label: "My Digital U", icon: Heart },
@@ -50,7 +59,7 @@ const navItems: { id: Page; label: string; icon: typeof Map }[] = [
 export default function App() {
   const [workspace, setWorkspace] = useState<Workspace | null>(null),
     [loadError, setLoadError] = useState(""),
-    [page, setPage] = useState<Page>("discover"),
+    [page, setPage] = useState<Page>("context"),
     [mobileNav, setMobileNav] = useState(false),
     [importing, setImporting] = useState(false),
     [editing, setEditing] = useState<Memory | "new" | null>(null),
@@ -130,7 +139,7 @@ export default function App() {
         <Brand />
         {loadError ? (
           <>
-            <h1>Your browser couldn’t open the atlas.</h1>
+            <h1>Your browser couldn’t open Digital U.</h1>
             <p>{loadError}</p>
             <button className="btn primary" onClick={() => location.reload()}>
               Try again
@@ -143,12 +152,13 @@ export default function App() {
         ) : (
           <>
             <LoaderCircle className="spin" />
-            <p>Opening your atlas…</p>
+            <p>Opening your Digital U…</p>
           </>
         )}
       </div>
     );
-  const { memories, preferences, mode } = workspace,
+  const { memories: allMemories, preferences, mode } = workspace,
+    memories = allMemories.filter((m) => m.context?.state !== "archived"),
     isDemo = mode === "demo";
   const places = memories.filter((m) => m.kind === "place"),
     loved = memories.filter((m) => m.feeling === "loved"),
@@ -275,23 +285,31 @@ export default function App() {
               <ShieldCheck size={15} />
               {saving ? "Saving…" : "Stored on this device"}
             </span>
-            <button
-              className="btn primary compact"
-              onClick={() => setEditing("new")}
-            >
-              <Plus size={16} />
-              Add memory
-            </button>
+            {page !== "context" && (
+              <button
+                className="btn primary compact"
+                onClick={() => setEditing("new")}
+              >
+                <Plus size={16} />
+                Add memory
+              </button>
+            )}
           </div>
         </header>
         <main id="main-content">
           <div className="page-intro">
             <div>
               <span className="eyebrow">
-                YOUR DIGITAL SELF, OUT IN THE WORLD
+                {page === "context"
+                  ? "YOUR CONTEXT. YOUR CHOICE OF AI."
+                  : "YOUR DIGITAL SELF, OUT IN THE WORLD"}
               </span>
               <h1>
-                {page === "discover" ? (
+                {page === "context" ? (
+                  <>
+                    Your context. <em>Ready for anything.</em>
+                  </>
+                ) : page === "discover" ? (
                   <>
                     A little more <em>your kind of day.</em>
                   </>
@@ -318,17 +336,19 @@ export default function App() {
                 )}
               </h1>
               <p>
-                {page === "discover"
-                  ? "Remember what makes you happy. Find your next good choice."
-                  : page === "memories"
-                    ? "The places, moments, and small things that make up your world."
-                    : page === "map"
-                      ? "A familiar corner. A new city. A place you want to come back to."
-                      : page === "profile"
-                        ? "Make room for who you are, and who you’re becoming."
-                        : page === "assistant"
-                          ? "Connect the dots in the things you’ve chosen to remember."
-                          : "Bring your memories in. Take them with you. You’re in control."}
+                {page === "context"
+                  ? "Add it once. Keep it current. Stop explaining yourself to every AI."
+                  : page === "discover"
+                    ? "Remember what makes you happy. Find your next good choice."
+                    : page === "memories"
+                      ? "The places, moments, and small things that make up your world."
+                      : page === "map"
+                        ? "A familiar corner. A new city. A place you want to come back to."
+                        : page === "profile"
+                          ? "Make room for who you are, and who you’re becoming."
+                          : page === "assistant"
+                            ? "Connect the dots in the things you’ve chosen to remember."
+                            : "Bring your memories in. Take them with you. You’re in control."}
               </p>
             </div>
             {page === "memories" && (
@@ -341,7 +361,7 @@ export default function App() {
               </button>
             )}
           </div>
-          {isDemo && page !== "discover" && (
+          {isDemo && page !== "discover" && page !== "context" && (
             <div className="demo-banner">
               <span className="demo-icon">
                 <Compass size={21} />
@@ -357,6 +377,30 @@ export default function App() {
                 Start my atlas
               </button>
             </div>
+          )}
+          {page === "context" && (
+            <ContextStudio
+              memories={isDemo ? [] : allMemories}
+              preferences={isDemo ? DEFAULT_PREFERENCES : preferences}
+              onImport={() => setImporting(true)}
+              onData={() => go("data")}
+              onSave={(m) =>
+                commit((w) => {
+                  const base = personal(w);
+                  if (base.memories.length >= MAX_MEMORIES)
+                    throw new Error(
+                      "Your context vault has reached the 1,000-record limit.",
+                    );
+                  return { ...base, memories: [...base.memories, m] };
+                })
+              }
+              onUpdate={(m) =>
+                commit((w) => ({
+                  ...w,
+                  memories: w.memories.map((x) => (x.id === m.id ? m : x)),
+                }))
+              }
+            />
           )}
           {page === "discover" && (
             <Discovery
@@ -656,17 +700,18 @@ export default function App() {
                 <div className="panel">
                   <div className="panel-heading">
                     <Download size={21} />
-                    <h2>Take your atlas with you</h2>
+                    <h2>Take your context with you</h2>
                   </div>
                   <p>
-                    Export all memories, original excerpts, and preferences as a
-                    portable JSON backup. Store it somewhere safe.
+                    Export all context, including private and archived records,
+                    original excerpts, and preferences as a portable JSON
+                    backup. Store it somewhere safe.
                   </p>
                   <button
                     className="btn secondary"
                     onClick={() => {
                       downloadFile(
-                        `inner-atlas-${new Date().toISOString().slice(0, 10)}.json`,
+                        `digital-u-${new Date().toISOString().slice(0, 10)}.json`,
                         JSON.stringify(workspace, null, 2),
                       );
                       setToast(
@@ -796,7 +841,7 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Digital U v2.0 · Source & setup guide
+                  Digital U v3.0 · Source & setup guide
                 </a>
                 <span>Free to use. No subscriptions or API keys.</span>
               </p>
@@ -804,7 +849,7 @@ export default function App() {
           )}
           <footer className="page-footer">
             <Brand small />
-            <span>A little less searching. A little more living.</span>
+            <span>Your context travels with you.</span>
             <span>Built around you.</span>
           </footer>
         </main>
@@ -823,7 +868,7 @@ export default function App() {
             });
             if (ok) {
               setToast(summary);
-              setPage("memories");
+              setPage("context");
             }
             return ok;
           }}
@@ -906,7 +951,7 @@ export default function App() {
                   )
                 ) {
                   setConfirm(null);
-                  setPage("memories");
+                  setPage("context");
                   setFilter("All memories");
                   setQuery("");
                 }

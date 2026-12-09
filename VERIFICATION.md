@@ -1,5 +1,21 @@
 # Release verification
 
+## Digital U 3.0 — Context ownership and portable prompts
+
+Verified December 8, 2026 (Pacific time), with synthetic context only.
+
+- **73 automated tests pass**. Twenty-two new tests cover backward-compatible metadata, backup preservation, safe defaults, editing without losing source evidence, review age, reversible archive, task relevance, private/archived/old exclusions, explicit sharing, unselected-record isolation, conflicting facts, prompt boundaries, strict character budgets, missing/oversized tasks, safe JSON export scope, and labeled fictional examples. Regression tests also verify the full nested JSON size across many short records and reject tasks beyond the input limit without silently removing text.
+- Strict TypeScript and the production build pass. The final dependency audit reports zero known vulnerabilities. The production preview generates the three-record example prompt with no browser console errors.
+- Browser: the three-record fictional example generates an editable prompt with clear sample labeling. It does not enter the personal vault.
+- Browser: add a work context, pin it, mark it reviewed, and save a separate private test record. Relevant selection includes the work context and excludes the private marker. Explicit per-prompt opt-in includes the private record; removing that opt-in excludes it again.
+- Browser: changing the task or editing a selected context disables copying the stale prompt. Rebuilding uses the updated text.
+- Browser: archive and restore retain content. A full reload preserves the updated context, source, pin, and review status.
+- Browser: **Copy for any AI** displays successful completion. **Save .txt** produced a 1,322-byte local download; filesystem inspection confirmed updated synthetic context was included and the private test marker was absent. The browser download-event observer timed out, but the downloaded artifact was independently verified.
+- Mobile at 390 × 844: context management and prompt generation/copy work without horizontal overflow. Desktop layout and editable preview were inspected. No browser console errors were observed in the completed flows.
+- Existing places, local semantic recall, imports, and version-1 backups are retained. The new optional metadata is round-tripped by the same validated storage reader. Archived records remain in full backups but are excluded from active memory views.
+
+Full native file-picker import/restore retains the verification limit documented below. Prompt generation itself uses no model call or external account. Direct Gmail/Drive synchronization, encrypted storage, cross-device sync, and autonomous external app execution are not included.
+
 ## Digital U 2.0 — December 8, 2026 (Pacific time)
 
 Used synthetic personal records and public map data only. No personal mailbox, Drive files, or location history was read for development.

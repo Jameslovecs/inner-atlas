@@ -1,6 +1,24 @@
 export type MemoryKind = "place" | "note";
 export type Feeling = "loved" | "liked" | "neutral" | "avoid" | "unrated";
 export type VisitStatus = "visited" | "saved" | "reservation" | "note";
+export type ContextCategory =
+  | "background"
+  | "work"
+  | "goals"
+  | "preferences"
+  | "constraints"
+  | "relationships"
+  | "logistics"
+  | "experiences"
+  | "other";
+export interface ContextMeta {
+  category: ContextCategory;
+  sharing: "reusable" | "review" | "private";
+  state: "active" | "archived";
+  pinned: boolean;
+  updatedAt: string;
+  reviewedAt?: string;
+}
 export interface Memory {
   id: string;
   kind: MemoryKind;
@@ -17,6 +35,7 @@ export interface Memory {
   longitude?: number;
   mapsUrl?: string;
   createdAt: string;
+  context?: ContextMeta;
 }
 export interface Preferences {
   likes: string[];

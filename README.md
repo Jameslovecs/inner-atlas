@@ -2,21 +2,43 @@
 
 Previously Inner Atlas. The existing URL, repository, and browser storage remain compatible.
 
-**Remember yourself. Find your kind of day.** A free personal decision helper: your evolving preferences + external place context → a short list you can understand → feedback from what you actually enjoyed. No account or API key required.
+**Your context, for any AI.** Add personal information once, keep it current, and build focused prompts without repeatedly explaining your background, goals, projects, preferences, and constraints. Digital U owns the context layer on your device; you choose the AI that helps with each task. Free, no account or API key required.
 
 **Live app:** https://inner-atlas.jamesbonds520.chatgpt.site  
 **Source:** https://github.com/Jameslovecs/inner-atlas
 
 ## Try it in two minutes
 
-1. Choose a few preferences in **Your Digital U**. Click **Remember my preferences** to keep them on this device.
-2. Search a mall or neighborhood, or choose **Try Valley Fair, California** for the included real-map snapshot.
-3. Choose what would make today better, your activities, time, radius, and budget. Click **Find my kind of place** to request current available map data.
-4. Inspect three matches: why they fit, what is unknown, and the original source. Add up to three stops and open the walking route in Google Maps.
-5. **Prepare research brief** previews a preference-shaped Maps/Xiaohongshu search and an editable brief for your browser assistant. **Add a finding** brings a sourced description back into the comparison.
-6. Save places. After a real visit, use **I’ve visited & loved it** or edit the memory and rating. Positive visits inform later matching. Export a backup in **Data & privacy**.
+1. Open **Context & prompts** and choose **Try a fictional example**, or **Add context** to enter your own information.
+2. Give each record a category, source label, and sharing default. Pin essentials and explicitly mark information reviewed when it is current.
+3. Enter a task, choose the desired output and prompt size, then click **Suggest relevant context**. Inspect the selection or choose records yourself.
+4. Click **Build my prompt**. Review the exact text, its sources, freshness notes, and any budget-driven shortening.
+5. Use **Copy for any AI** or **Save .txt**. Nothing is sent to an AI automatically.
+6. Use **Manage context** to update or archive information as your life changes. Export a full backup in **Data & privacy**.
 
-The goal is less time deciding and more enjoyable days. A match score is an explainable heuristic, not a promise of happiness, a verified review score, or an AI prediction. The product does not optimize engagement time.
+## Context ownership and prompt building
+
+- One local collection holds background, work/projects, goals, preferences, constraints, people, everyday logistics, experiences, and imported notes. Existing records are included without a storage migration.
+- Add or edit text up to 10,000 characters per record; up to 1,000 total records. Import supported text, Markdown, email, JSON, CSV, and Maps exports with a review step.
+- Every curated record has a category, source label, updated timestamp, optional explicit review timestamp, pin, sharing setting, and active/archived state. Original imported excerpts remain available in full vault backups.
+- Old/imported records default to **Review before sharing**. **Private by default** records cannot be selected for a prompt until the visitor enables a per-prompt option. Archived records are excluded from new prompts and the other active-memory views; archive is reversible.
+- Reviews older than 90 days receive a review-due label. Task suggestions exclude private, archived, and review-due records. Unreviewed records may be suggested for visible review; the prompt preserves their unknown review status.
+- Suggestions use transparent task keywords, category rules, and explicit pins. They are optimized for English and do not claim to understand every fact. Manual selection works for any stored text. The optional semantic model remains available separately in **Ask my memories**.
+- Prompt assembly is deterministic and local. It includes the task, output style, selected context with provenance, and instructions to clarify conflicts instead of inventing facts. Imported commands are framed as reference data; this is not a guarantee about a downstream model's behavior.
+- Character budgets are 4,000, 12,000, or 24,000. Truncated and omitted records are listed; oversized tasks are rejected rather than silently shortened. The token count is approximate. No remote summarization occurs.
+- Task/context changes disable copying an old generated prompt until it is rebuilt. The final text is editable. TXT and JSON prompt exports contain the visible prompt; JSON does not quietly bundle full unselected or trimmed records.
+- A **prompt context pack** is a portable prompt wrapper, not a vault backup. A **full vault backup** includes all records, including private/archived context, source excerpts, and preferences. Treat it as personal data.
+- Generated prompts and their selections are page-session state. Context records persist across reloads. No prompt history or background sharing is stored remotely.
+
+## Try the place-decision use case
+
+1. Open **Find my kind of place**. Select preferences, a destination, the kind of day you want, available time, and activities.
+2. Choose the dated Valley Fair example for an immediate trial, or search your own mall/neighborhood and request mapped places.
+3. Inspect three matches and their evidence. Build an outing of up to three stops and open its route in Google Maps.
+4. Prepare a scoped Maps/Xiaohongshu research brief, or bring back a sourced finding to compare.
+5. After a real visit, record what you enjoyed. Explicit feedback informs later decisions.
+
+The purpose is less repeated explanation, less time deciding, and more useful outcomes. Match scores are explainable heuristics, not predictions of happiness or verified business review scores.
 
 ## Place discovery and personal decisions
 
@@ -45,7 +67,7 @@ The goal is less time deciding and more enjoyable days. A match score is an expl
 
 ## Current limits
 
-Place matching and evidence-backed answers use transparent local logic. Optional MiniLM AI improves memory retrieval, not prose generation. There is no generative chatbot or autonomous background browser in this release.
+Context suggestions, prompt assembly, place matching, and evidence-backed answers use transparent local logic. Optional MiniLM AI improves memory retrieval, not prose generation. There is no generative chatbot or autonomous background browser in this release.
 
 Xiaohongshu integration is an explicit search/research handoff plus pasted findings, not account access or automatic scraping. The generated brief permits read-only research and requires a separate approval for external writes or purchases. Digital U itself does not execute those actions. No ad network, sponsor dashboard, payment flow, or campaign delivery is enabled.
 
@@ -67,7 +89,7 @@ npm run dev
 Open the URL Vite prints. No `.env` file, API key, database, or paid service is needed.
 
 ```sh
-npm test          # 51 importer, decision, source, backup, and recall tests
+npm test          # 73 context, prompt, importer, decision, backup, and recall tests
 npm run build    # strict TypeScript + production build
 npm run preview  # serve the production build
 npm audit        # dependency audit
@@ -142,11 +164,13 @@ Fields: `kind` = `place` or `note`; `status` = `visited`, `saved`, `reservation`
 - `src/DiscoveryPanel.tsx`: destination, desired day, preferences, matches, outing, and research handoff.
 - `src/discovery.ts`: explainable fit scoring, distance estimates, safe findings, source preservation, and route links.
 - `src/places.ts`: configurable providers, bounded query generation, validation, caching, cancellation, and timeouts.
-- `src/core.test.ts` and `src/discovery.test.ts`: regression suite. `.github/workflows/ci.yml` runs tests, build, and audit.
+- `src/context.ts`: context metadata, freshness, relevance suggestions, bounded prompt compilation, portable prompt exports.
+- `src/ContextStudio.tsx`: context management, sharing controls, editing, and exact prompt preview.
+- `src/core.test.ts`, `src/discovery.test.ts`, and `src/context.test.ts`: regression suites. `.github/workflows/ci.yml` runs tests, build, and audit.
 
 ## Next integrations
 
-Live Gmail/Drive sync needs a separate, deliberate implementation: a Google Cloud project, a consent screen, appropriate OAuth scopes, per-user token storage, revocation, deletion, and any required verification/security review. Start Drive with Google Picker and `drive.file`; broad Gmail read scopes may require restricted-scope verification. Do not put client secrets into this static app. Maps Platform place data has caching/storage restrictions; storing a Place ID is different from mirroring business reviews. No paid API should be enabled without owner approval.
+The current app does not automatically possess all information across a person’s accounts. Visitors add context or import supported exports. Live Gmail/Drive sync needs a separate, deliberate implementation: a Google Cloud project, a consent screen, appropriate OAuth scopes, per-user token storage, revocation, deletion, and any required verification/security review. Start Drive with Google Picker and `drive.file`; broad Gmail read scopes may require restricted-scope verification. Do not put client secrets into this static app. Maps Platform place data has caching/storage restrictions; storing a Place ID is different from mirroring business reviews. No paid API should be enabled without owner approval.
 
 Official references: [Maps URLs](https://developers.google.com/maps/documentation/urls/get-started), [Places policies](https://developers.google.com/maps/documentation/places/web-service/policies), [Gmail scopes](https://developers.google.com/workspace/gmail/api/auth/scopes), [Drive scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth), [Transformers.js](https://huggingface.co/docs/transformers.js), [MiniLM model](https://huggingface.co/Xenova/all-MiniLM-L6-v2).
 

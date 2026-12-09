@@ -82,11 +82,13 @@ Use Node.js 22.12+ and npm. Node 22 LTS is used in CI.
 ```sh
 git clone https://github.com/Jameslovecs/inner-atlas.git
 cd inner-atlas
-npm ci
+ONNXRUNTIME_NODE_INSTALL=skip npm ci
 npm run dev
 ```
 
 Open the URL Vite prints. No `.env` file, API key, database, or paid service is needed.
+
+The install flag skips unused native ONNX GPU downloads; browser inference uses `onnxruntime-web`. CI sets the same environment variable. In PowerShell, set `$env:ONNXRUNTIME_NODE_INSTALL = "skip"` before `npm ci`.
 
 ```sh
 npm test          # 73 context, prompt, importer, decision, backup, and recall tests

@@ -1,5 +1,20 @@
 # Release verification
 
+## Digital U 4.0 — Daily learning and a simpler product
+
+Verified December 8, 2026 (Pacific time), using synthetic records only.
+
+- **91 automated tests pass**, including 18 new learning tests for literal source preservation, bounded review without dropped text, decimal amounts, input limits, conservative category selection, semantic confidence, selection scope, duplicate saves, related records, explicit updates and prior-version links, backup compatibility, atomic failures, private-default inheritance, undo with later changes, and profile questions.
+- Browser: a natural-language check-in becomes five editable, selectable memories. Saving updates the personal profile. A private test record stays out of the automatically prepared prompt. Records persist after a full reload.
+- Browser: a changed project budget surfaces its earlier memory. Explicit Update archives the original. Undo restores the earlier value without losing the other records.
+- Browser: Plan my week carries a task to Use with AI, automatically selects relevant context, prepares a prompt, and copies it. Changing the task disables stale copying until it is prepared again.
+- Real on-device MiniLM loading and inference succeed. A note about a profession in software development, not recognized by the keyword category rules, receives an **AI suggested category** of Work & projects. An uncertain reading-preference note keeps its editable fallback category. No generated fact or paraphrase is substituted for the original text.
+- At 390 × 844, compact memory review, private saving, navigation, prompt generation, and copying work. Both review and prompt screens have 390px document width, with no horizontal overflow. Desktop layout is inspected. No browser console errors were observed in the completed flows.
+- No paid provider, payment processing, external account reads, or personal-data ingestion was enabled. Existing local storage and version-1 backups remain compatible.
+- Production preview: a first-time fictional example allows editing the available hours and category. The task prompt uses those corrected values and retains its fictional label. Reloading leaves My memory at zero records, confirming the example did not become personal data. TypeScript, production build, and dependency audit pass; the audit reports zero known vulnerabilities.
+
+This release's learning means accumulating reviewed memories and using semantic matching, not training a personal language model. Generative advice still happens in the AI the visitor chooses. Browser-based file-picker limits and untested native devices remain as documented below.
+
 ## Digital U 3.0 — Context ownership and portable prompts
 
 Verified December 8, 2026 (Pacific time), with synthetic context only.

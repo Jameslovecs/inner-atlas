@@ -19,6 +19,7 @@ import {
   ShieldCheck,
   Sparkles,
   X,
+  History,
 } from "lucide-react";
 import type {
   ContextCategory,
@@ -75,6 +76,8 @@ export function ContextStudio({
   onUpdate,
   onImport,
   onData,
+  manageOnly = false,
+  initialCategory = "all",
 }: {
   memories: Memory[];
   preferences: Preferences;
@@ -82,8 +85,12 @@ export function ContextStudio({
   onUpdate: (m: Memory) => Promise<boolean>;
   onImport: () => void;
   onData: () => void;
+  manageOnly?: boolean;
+  initialCategory?: string;
 }) {
-  const [view, setView] = useState<"build" | "manage">("build"),
+  const [view, setView] = useState<"build" | "manage">(
+      manageOnly ? "manage" : "build",
+    ),
     [example, setExample] = useState(false),
     [samples] = useState(exampleContexts);
   const [task, setTask] = useState(""),
@@ -93,7 +100,7 @@ export function ContextStudio({
     [includePrivate, setIncludePrivate] = useState(false),
     [includePreferences, setIncludePreferences] = useState(false);
   const [query, setQuery] = useState(""),
-    [category, setCategory] = useState("all"),
+    [category, setCategory] = useState(initialCategory),
     [showArchived, setShowArchived] = useState(false),
     [editing, setEditing] = useState<Memory | "new" | null>(null),
     [notice, setNotice] = useState("");
@@ -131,20 +138,24 @@ export function ContextStudio({
     records: records.filter((m) => selected.includes(m.id)),
   });
   const stale = Boolean(result && signature !== currentSignature);
-  const visible = records.filter(
-    (m) =>
-      (showArchived
-        ? contextMeta(m).state === "archived"
-        : contextMeta(m).state === "active") &&
-      (category === "all" ||
-        (category === "needs-review"
-          ? contextFreshness(m) !== "current"
-          : contextMeta(m).category === category)) &&
-      (!query ||
-        `${m.title} ${m.notes} ${m.source}`
-          .toLowerCase()
-          .includes(query.toLowerCase())),
-  );
+  const visible = records
+    .filter(
+      (m) =>
+        (showArchived
+          ? contextMeta(m).state === "archived"
+          : contextMeta(m).state === "active") &&
+        (category === "all" ||
+          (category === "needs-review"
+            ? contextFreshness(m) !== "current"
+            : contextMeta(m).category === category)) &&
+        (!query ||
+          `${m.title} ${m.notes} ${m.source}`
+            .toLowerCase()
+            .includes(query.toLowerCase())),
+    )
+    .sort((a, b) =>
+      contextMeta(b).updatedAt.localeCompare(contextMeta(a).updatedAt),
+    );
   const due = active.filter((m) => contextFreshness(m) !== "current").length;
   useEffect(() => {
     if (!notice) return;
@@ -226,24 +237,26 @@ export function ContextStudio({
   return (
     <div className="context-studio">
       <div className="context-toolbar">
-        <div className="studio-tabs" aria-label="Context workspace">
-          <button
-            className={view === "build" ? "active" : ""}
-            aria-pressed={view === "build"}
-            onClick={() => setView("build")}
-          >
-            <Sparkles size={17} />
-            Build a prompt
-          </button>
-          <button
-            className={view === "manage" ? "active" : ""}
-            aria-pressed={view === "manage"}
-            onClick={() => setView("manage")}
-          >
-            <Layers3 size={17} />
-            Manage context <span>{active.length}</span>
-          </button>
-        </div>
+        {!manageOnly && (
+          <div className="studio-tabs" aria-label="Context workspace">
+            <button
+              className={view === "build" ? "active" : ""}
+              aria-pressed={view === "build"}
+              onClick={() => setView("build")}
+            >
+              <Sparkles size={17} />
+              Build a prompt
+            </button>
+            <button
+              className={view === "manage" ? "active" : ""}
+              aria-pressed={view === "manage"}
+              onClick={() => setView("manage")}
+            >
+              <Layers3 size={17} />
+              Manage context <span>{active.length}</span>
+            </button>
+          </div>
+        )}
         <div className="context-toolbar-actions">
           <button className="btn secondary" onClick={onImport}>
             <FileUp size={16} />
@@ -750,6 +763,9 @@ export function ContextStudio({
               {visible.slice(0, 100).map((m) => {
                 const meta = contextMeta(m),
                   fresh = contextFreshness(m);
+                const previous = meta.replacesId
+                  ? records.find((r) => r.id === meta.replacesId)
+                  : undefined;
                 return (
                   <article className="context-record" key={m.id}>
                     <div className="context-record-top">
@@ -807,6 +823,22 @@ export function ContextStudio({
                           ? "Review due · over 90 days old"
                           : "Not marked reviewed"}
                     </div>
+                    {previous && (
+                      <details className="du-previous-version">
+                        <summary>
+                          <History size={14} />
+                          Previous version
+                        </summary>
+                        <p>{previous.notes}</p>
+                        <small>
+                          {previous.source} ·{" "}
+                          {dateLabel(contextMeta(previous).updatedAt)} ·{" "}
+                          {contextMeta(previous).state === "archived"
+                            ? "Archived"
+                            : "Active"}
+                        </small>
+                      </details>
+                    )}
                     <div className="context-record-actions">
                       {example ? (
                         <span className="studio-footnote">

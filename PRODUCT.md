@@ -2,13 +2,17 @@
 
 Digital U is a personal context layer that belongs to its user. People should not have to rebuild their identity, project background, constraints, and preferences every time they use a different AI. The durable asset is their well-managed context; the immediate output is a focused prompt they can take to the assistant they choose.
 
-The core loop is **capture once → keep current → select for a task → review → carry to any AI**. The input can be background, ongoing projects, a new life constraint, a preference, a document excerpt, or something learned from a decision. The product keeps provenance, freshness, scope, and user corrections visible.
+The core loop is **check in → confirm what matters → use the memory → bring back what changed**. The input can be background, ongoing projects, a new life constraint, a preference, a document excerpt, or something learned from a decision. The product keeps provenance, freshness, scope, and user corrections visible. The immediate product is three screens: Home, My memory, and Use with AI.
 
 Place discovery is the first concrete decision use case on this foundation. The broader purpose is better decisions and happier days. More stored information and more time in the app are not success on their own.
 
 ## What shipped
 
-A local context manager with categories, review dates, pins, private defaults, reversible archives, import review, and full backups. A prompt builder suggests relevant context, enforces a size budget, displays omissions, lets the visitor edit exact output, and copies or exports it without contacting a central AI. The current implementation uses transparent matching and compilation, not paid generation or automatic collection from all accounts.
+A daily check-in turns the visitor's own words into compact review cards. Optional local AI suggests categories by meaning. Visitors keep, correct, or mark entries private before saving. Related memories can be updated while preserving earlier versions, and a recent save can be undone. A simple task flow uses the evolving context to prepare a portable prompt. Sources, freshness, privacy settings, archives, and full backups remain available. The current implementation uses local semantic matching and prompt compilation, not paid generation or automatic collection from all accounts.
+
+## Commercial boundary
+
+This release is ready for a free hands-on pilot. Charging is not enabled: there is no checkout, paid entitlement, subscription, account service, or billing claim in the UI. A paid release should first validate whether people repeatedly save context and avoid re-explaining themselves, then implement authenticated ownership, encrypted recovery/sync, customer support, billing, cancellation, and an appropriate AI execution option. Do not turn on a paid provider or collect payment without the owner's approval. The present value is usable now; willingness to pay has not been demonstrated.
 
 ## Context-quality principles
 

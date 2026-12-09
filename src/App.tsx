@@ -21,6 +21,9 @@ import {
   X,
   ExternalLink,
   LoaderCircle,
+  Home,
+  MessageCircle,
+  SlidersHorizontal,
 } from "lucide-react";
 import type { Memory, Workspace } from "./types";
 import { DEFAULT_PREFERENCES } from "./types";
@@ -40,7 +43,13 @@ import { Profile } from "./Profile";
 import { Discovery } from "./DiscoveryPanel";
 import { ContextStudio } from "./ContextStudio";
 import { MapView } from "./MapView";
+import { DigitalHome } from "./DigitalHome";
+import { UseAI } from "./UseAI";
+import { applyCheckIn, undoCheckIn, type LearningReceipt } from "./learning";
 type Page =
+  | "home"
+  | "use"
+  | "advanced"
   | "context"
   | "discover"
   | "memories"
@@ -49,17 +58,22 @@ type Page =
   | "profile"
   | "data";
 const navItems: { id: Page; label: string; icon: typeof Map }[] = [
-  { id: "context", label: "Context & prompts", icon: BookOpen },
+  { id: "home", label: "Home", icon: Home },
+  { id: "context", label: "My memory", icon: BookOpen },
+  { id: "use", label: "Use with AI", icon: MessageCircle },
+];
+const moreItems: { id: Page; label: string; icon: typeof Map }[] = [
   { id: "discover", label: "Find my kind of place", icon: Compass },
   { id: "memories", label: "Places & notes", icon: LayoutGrid },
   { id: "map", label: "My places", icon: Map },
   { id: "assistant", label: "Ask my memories", icon: Sparkles },
-  { id: "profile", label: "My Digital U", icon: Heart },
+  { id: "profile", label: "Place preferences", icon: Heart },
+  { id: "advanced", label: "Advanced prompts", icon: SlidersHorizontal },
 ];
 export default function App() {
   const [workspace, setWorkspace] = useState<Workspace | null>(null),
     [loadError, setLoadError] = useState(""),
-    [page, setPage] = useState<Page>("context"),
+    [page, setPage] = useState<Page>("home"),
     [mobileNav, setMobileNav] = useState(false),
     [importing, setImporting] = useState(false),
     [editing, setEditing] = useState<Memory | "new" | null>(null),
@@ -70,13 +84,29 @@ export default function App() {
     [toast, setToast] = useState(""),
     [confirm, setConfirm] = useState<"fresh" | "demo" | "clear" | null>(null),
     [saving, setSaving] = useState(false);
+  const [useRequest, setUseRequest] = useState<{
+    task: string;
+    example: boolean;
+    id: number;
+    samples?: Memory[];
+  }>({
+    task: "",
+    example: false,
+    id: 0,
+  });
+  const [memoryNeedsReview, setMemoryNeedsReview] = useState(false);
   const stateRef = useRef<Workspace | null>(null),
     lock = useRef(false),
     restoreInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
     readWorkspace()
       .then((w) => {
-        const current = w || demoWorkspace();
+        const current: Workspace = w || {
+          version: 1,
+          mode: "personal",
+          memories: [],
+          preferences: { ...DEFAULT_PREFERENCES },
+        };
         setWorkspace(current);
         stateRef.current = current;
       })
@@ -130,6 +160,9 @@ export default function App() {
       : w;
   }
   function go(p: Page) {
+    if (p === "context") setMemoryNeedsReview(false);
+    if (p === "use")
+      setUseRequest((r) => ({ task: "", example: false, id: r.id + 1 }));
     setPage(p);
     setMobileNav(false);
   }
@@ -206,7 +239,7 @@ export default function App() {
           </span>
           <Compass size={16} />
         </div>
-        <div className="nav-label">YOUR WORLD</div>
+        <div className="nav-label">YOUR PERSONAL SPACE</div>
         <nav aria-label="Main navigation">
           {navItems.map(({ id, label, icon: Icon }) => (
             <button
@@ -217,12 +250,31 @@ export default function App() {
             >
               <Icon size={19} strokeWidth={1.7} />
               {label}
-              {id === "memories" && (
+              {id === "context" && !isDemo && memories.length > 0 && (
                 <span className="nav-count">{memories.length}</span>
               )}
             </button>
           ))}
         </nav>
+        <details className="more-tools">
+          <summary>
+            More tools
+            <ChevronDown size={15} />
+          </summary>
+          <nav aria-label="More tools">
+            {moreItems.map(({ id, label, icon: Icon }) => (
+              <button
+                key={id}
+                className={page === id ? "active" : ""}
+                onClick={() => go(id)}
+                aria-current={page === id ? "page" : undefined}
+              >
+                <Icon size={18} />
+                {label}
+              </button>
+            ))}
+          </nav>
+        </details>
         <div className="sidebar-bottom">
           <div className="private-card">
             <ShieldCheck size={22} strokeWidth={1.5} />
@@ -276,7 +328,8 @@ export default function App() {
               <strong>
                 {page === "data"
                   ? "Data & privacy"
-                  : navItems.find((n) => n.id === page)?.label}
+                  : [...navItems, ...moreItems].find((n) => n.id === page)
+                      ?.label}
               </strong>
             </span>
           </div>
@@ -285,7 +338,7 @@ export default function App() {
               <ShieldCheck size={15} />
               {saving ? "Saving…" : "Stored on this device"}
             </span>
-            {page !== "context" && (
+            {!["home", "use", "context", "advanced"].includes(page) && (
               <button
                 className="btn primary compact"
                 onClick={() => setEditing("new")}
@@ -297,89 +350,161 @@ export default function App() {
           </div>
         </header>
         <main id="main-content">
-          <div className="page-intro">
-            <div>
-              <span className="eyebrow">
-                {page === "context"
-                  ? "YOUR CONTEXT. YOUR CHOICE OF AI."
-                  : "YOUR DIGITAL SELF, OUT IN THE WORLD"}
-              </span>
-              <h1>
-                {page === "context" ? (
-                  <>
-                    Your context. <em>Ready for anything.</em>
-                  </>
-                ) : page === "discover" ? (
-                  <>
-                    A little more <em>your kind of day.</em>
-                  </>
-                ) : page === "memories" ? (
-                  <>
-                    A little more <em>you.</em>
-                  </>
-                ) : page === "map" ? (
-                  <>
-                    Places that <em>stay.</em>
-                  </>
-                ) : page === "profile" ? (
-                  <>
-                    Know yourself <em>better.</em>
-                  </>
-                ) : page === "assistant" ? (
-                  <>
-                    Follow a <em>memory.</em>
-                  </>
-                ) : (
-                  <>
-                    Yours to <em>keep.</em>
-                  </>
-                )}
-              </h1>
-              <p>
-                {page === "context"
-                  ? "Add it once. Keep it current. Stop explaining yourself to every AI."
-                  : page === "discover"
-                    ? "Remember what makes you happy. Find your next good choice."
-                    : page === "memories"
-                      ? "The places, moments, and small things that make up your world."
-                      : page === "map"
-                        ? "A familiar corner. A new city. A place you want to come back to."
-                        : page === "profile"
-                          ? "Make room for who you are, and who you’re becoming."
-                          : page === "assistant"
-                            ? "Connect the dots in the things you’ve chosen to remember."
-                            : "Bring your memories in. Take them with you. You’re in control."}
-              </p>
-            </div>
-            {page === "memories" && (
-              <button
-                className="btn secondary"
-                onClick={() => setImporting(true)}
-              >
-                <FileUp size={17} />
-                Import memories
-              </button>
-            )}
-          </div>
-          {isDemo && page !== "discover" && page !== "context" && (
-            <div className="demo-banner">
-              <span className="demo-icon">
-                <Compass size={21} />
-              </span>
-              <p>
-                <strong>You’re exploring a sample atlas.</strong>
-                <span>
-                  These are fictional memories. Make this space your own
-                  whenever you’re ready.
+          {page !== "home" && page !== "use" && (
+            <div className="page-intro">
+              <div>
+                <span className="eyebrow">
+                  {page === "context" || page === "advanced"
+                    ? "YOUR CONTEXT. YOUR CHOICE OF AI."
+                    : "YOUR DIGITAL SELF, OUT IN THE WORLD"}
                 </span>
-              </p>
-              <button onClick={() => setConfirm("fresh")}>
-                Start my atlas
-              </button>
+                <h1>
+                  {page === "context" ? (
+                    <>
+                      What makes you <em>you.</em>
+                    </>
+                  ) : page === "advanced" ? (
+                    <>
+                      Your context. <em>Ready for anything.</em>
+                    </>
+                  ) : page === "discover" ? (
+                    <>
+                      A little more <em>your kind of day.</em>
+                    </>
+                  ) : page === "memories" ? (
+                    <>
+                      A little more <em>you.</em>
+                    </>
+                  ) : page === "map" ? (
+                    <>
+                      Places that <em>stay.</em>
+                    </>
+                  ) : page === "profile" ? (
+                    <>
+                      Know yourself <em>better.</em>
+                    </>
+                  ) : page === "assistant" ? (
+                    <>
+                      Follow a <em>memory.</em>
+                    </>
+                  ) : (
+                    <>
+                      Yours to <em>keep.</em>
+                    </>
+                  )}
+                </h1>
+                <p>
+                  {page === "context"
+                    ? "Everything you’ve chosen to remember. Correct it, keep it private, or let it go."
+                    : page === "advanced"
+                      ? "Fine-tune your context selection, prompt size, and exports."
+                      : page === "discover"
+                        ? "Remember what makes you happy. Find your next good choice."
+                        : page === "memories"
+                          ? "The places, moments, and small things that make up your world."
+                          : page === "map"
+                            ? "A familiar corner. A new city. A place you want to come back to."
+                            : page === "profile"
+                              ? "Make room for who you are, and who you’re becoming."
+                              : page === "assistant"
+                                ? "Connect the dots in the things you’ve chosen to remember."
+                                : "Bring your memories in. Take them with you. You’re in control."}
+                </p>
+              </div>
+              {page === "memories" && (
+                <button
+                  className="btn secondary"
+                  onClick={() => setImporting(true)}
+                >
+                  <FileUp size={17} />
+                  Import memories
+                </button>
+              )}
             </div>
           )}
-          {page === "context" && (
+          {isDemo &&
+            !["home", "use", "discover", "context", "advanced"].includes(
+              page,
+            ) && (
+              <div className="demo-banner">
+                <span className="demo-icon">
+                  <Compass size={21} />
+                </span>
+                <p>
+                  <strong>You’re exploring a sample atlas.</strong>
+                  <span>
+                    These are fictional memories. Make this space your own
+                    whenever you’re ready.
+                  </span>
+                </p>
+                <button onClick={() => setConfirm("fresh")}>
+                  Start my atlas
+                </button>
+              </div>
+            )}
+          {page === "home" && (
+            <DigitalHome
+              memories={isDemo ? [] : allMemories}
+              onMemory={(reviewDue = false) => {
+                setMemoryNeedsReview(reviewDue);
+                setPage("context");
+                setMobileNav(false);
+              }}
+              onData={() => go("data")}
+              onImport={() => setImporting(true)}
+              onUse={(task = "", example = false, samples) => {
+                setUseRequest((r) => ({
+                  task,
+                  example,
+                  samples,
+                  id: r.id + 1,
+                }));
+                setPage("use");
+                setMobileNav(false);
+              }}
+              onLearn={async (drafts, source) => {
+                let result: {
+                  receipt: LearningReceipt;
+                  duplicates: number;
+                } | null = null;
+                const ok = await commit((w) => {
+                  const base = personal(w);
+                  const next = applyCheckIn(base.memories, drafts, source);
+                  result = {
+                    receipt: next.receipt,
+                    duplicates: next.duplicates,
+                  };
+                  return { ...base, memories: next.memories };
+                });
+                return ok ? result : null;
+              }}
+              onUndo={(receipt) =>
+                commit((w) => ({
+                  ...w,
+                  memories: undoCheckIn(w.memories, receipt),
+                }))
+              }
+            />
+          )}
+          {page === "use" && (
+            <UseAI
+              key={useRequest.id}
+              memories={isDemo ? [] : allMemories}
+              preferences={isDemo ? DEFAULT_PREFERENCES : preferences}
+              initialTask={useRequest.task}
+              example={useRequest.example}
+              sampleRecords={useRequest.samples}
+              onHome={() => go("home")}
+              onAdvanced={() => go("advanced")}
+            />
+          )}
+          {(page === "context" || page === "advanced") && (
             <ContextStudio
+              key={`${page}:${memoryNeedsReview}`}
+              manageOnly={page === "context"}
+              initialCategory={
+                page === "context" && memoryNeedsReview ? "needs-review" : "all"
+              }
               memories={isDemo ? [] : allMemories}
               preferences={isDemo ? DEFAULT_PREFERENCES : preferences}
               onImport={() => setImporting(true)}
@@ -841,7 +966,7 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Digital U v3.0 · Source & setup guide
+                  Digital U v4.0 · Source & setup guide
                 </a>
                 <span>Free to use. No subscriptions or API keys.</span>
               </p>
@@ -951,7 +1076,7 @@ export default function App() {
                   )
                 ) {
                   setConfirm(null);
-                  setPage("context");
+                  setPage("home");
                   setFilter("All memories");
                   setQuery("");
                 }

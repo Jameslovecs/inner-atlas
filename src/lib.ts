@@ -142,6 +142,7 @@ export function cleanContextMeta(raw: unknown): ContextMeta | undefined {
       ? text(r.updatedAt, 100)
       : new Date().toISOString(),
     ...(validDate(r.reviewedAt) ? { reviewedAt: text(r.reviewedAt, 100) } : {}),
+    ...(text(r.replacesId, 100) ? { replacesId: text(r.replacesId, 100) } : {}),
   };
 }
 export function fingerprint(m: Memory): string {

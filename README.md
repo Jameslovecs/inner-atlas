@@ -2,19 +2,34 @@
 
 Previously Inner Atlas. The existing URL, repository, and browser storage remain compatible.
 
-**Your context, for any AI.** Add personal information once, keep it current, and build focused prompts without repeatedly explaining your background, goals, projects, preferences, and constraints. Digital U owns the context layer on your device; you choose the AI that helps with each task. Free, no account or API key required.
+**An AI that starts with you.** A personal memory companion for your background, goals, preferences, and changing life. Check in naturally, confirm what matters, and carry the right context into your next AI conversation. Free, no account or API key required.
 
 **Live app:** https://inner-atlas.jamesbonds520.chatgpt.site  
 **Source:** https://github.com/Jameslovecs/inner-atlas
 
 ## Try it in two minutes
 
-1. Open **Context & prompts** and choose **Try a fictional example**, or **Add context** to enter your own information.
-2. Give each record a category, source label, and sharing default. Pin essentials and explicitly mark information reviewed when it is current.
-3. Enter a task, choose the desired output and prompt size, then click **Suggest relevant context**. Inspect the selection or choose records yourself.
-4. Click **Build my prompt**. Review the exact text, its sources, freshness notes, and any budget-driven shortening.
-5. Use **Copy for any AI** or **Save .txt**. Nothing is sent to an AI automatically.
-6. Use **Manage context** to update or archive information as your life changes. Export a full backup in **Data & privacy**.
+1. On **Home**, write a few sentences about yourself. New visitors can choose **Try an example** without saving fictional information.
+2. Click **Review memories**. Keep the useful entries, mark private ones, and open **Edit details** only when something needs correcting.
+3. Click **Remember this**. Your profile updates and persists in this browser.
+4. Choose **Plan my week**, **Make a decision**, or **Use with AI**. Describe the task and click **Prepare my prompt**.
+5. Review the selected memories and exact prompt, then **Copy prompt** and paste into your preferred AI. The app never sends it automatically.
+6. Return with new information. Update a related memory while retaining its previous version, or keep both. Manage everything in **My memory**, and export backups in **Data & privacy**.
+
+## A memory that evolves
+
+The main navigation is **Home**, **My memory**, and **Use with AI**. Place discovery, map views, memory search, and advanced prompt controls remain under **More tools**.
+
+- A check-in accepts up to 10,000 characters. It splits your words into at most eight review cards, retaining overflow text in the final card. It does not turn third-person quotations into claims about you or invent facts.
+- Categories start with editable text rules. Optional **private AI** runs real MiniLM inference in a browser Worker to suggest categories by meaning and improve prompt-context selection. Uncertain matches keep the text-rule category. Text is never sent for remote inference.
+- Saving is explicit and marks selected records reviewed today. Original excerpts are retained separately from edited wording. Unchecked entries are not saved. Exact duplicate text is skipped.
+- Related memories are surfaced for review. An explicit **Update** archives the old record and links the new version; **My memory** displays the previous text. There is no silent conflict resolution or replacement.
+- A private record stays private when updated through a check-in. Change its sharing deliberately in My memory if needed.
+- **Undo** reverses the last save while that Home session remains open. It refuses to overwrite a later edit and preserves unrelated records. Archives and previous versions remain in full backups.
+- The profile is assembled from saved text, with sources and review state available in My memory. Its next question responds to missing categories. This is memory accumulation and retrieval, not training a new language model or inferring a hidden personality profile.
+- The simple task flow automatically selects up to 12 relevant records into a 12,000-character prompt. Private, archived, and review-due records are excluded from automatic selections. Visitors can inspect or change the selection before copying.
+- Fictional onboarding uses temporary state, keeps review edits when trying a task, labels the exported prompt, and never changes a personal vault.
+- AI is optional and must be enabled on each working screen. Ordinary check-ins and prompt building work immediately without waiting for a model. A first download is approximately 25–50 MB plus the browser runtime; assets may remain cached.
 
 ## Context ownership and prompt building
 
@@ -23,16 +38,16 @@ Previously Inner Atlas. The existing URL, repository, and browser storage remain
 - Every curated record has a category, source label, updated timestamp, optional explicit review timestamp, pin, sharing setting, and active/archived state. Original imported excerpts remain available in full vault backups.
 - Old/imported records default to **Review before sharing**. **Private by default** records cannot be selected for a prompt until the visitor enables a per-prompt option. Archived records are excluded from new prompts and the other active-memory views; archive is reversible.
 - Reviews older than 90 days receive a review-due label. Task suggestions exclude private, archived, and review-due records. Unreviewed records may be suggested for visible review; the prompt preserves their unknown review status.
-- Suggestions use transparent task keywords, category rules, and explicit pins. They are optimized for English and do not claim to understand every fact. Manual selection works for any stored text. The optional semantic model remains available separately in **Ask my memories**.
+- Suggestions combine transparent task keywords, category rules, explicit pins, and optional on-device semantic matching in the simple task flow. They are optimized for English and do not claim to understand every fact. Manual selection works for any stored text. The semantic model is also available in **Ask my memories**.
 - Prompt assembly is deterministic and local. It includes the task, output style, selected context with provenance, and instructions to clarify conflicts instead of inventing facts. Imported commands are framed as reference data; this is not a guarantee about a downstream model's behavior.
-- Character budgets are 4,000, 12,000, or 24,000. Truncated and omitted records are listed; oversized tasks are rejected rather than silently shortened. The token count is approximate. No remote summarization occurs.
+- The simple prompt budget is 12,000 characters. Advanced controls offer 4,000, 12,000, or 24,000. Truncated and omitted records are listed; oversized tasks are rejected rather than silently shortened. The token count is approximate. No remote summarization occurs.
 - Task/context changes disable copying an old generated prompt until it is rebuilt. The final text is editable. TXT and JSON prompt exports contain the visible prompt; JSON does not quietly bundle full unselected or trimmed records.
 - A **prompt context pack** is a portable prompt wrapper, not a vault backup. A **full vault backup** includes all records, including private/archived context, source excerpts, and preferences. Treat it as personal data.
 - Generated prompts and their selections are page-session state. Context records persist across reloads. No prompt history or background sharing is stored remotely.
 
 ## Try the place-decision use case
 
-1. Open **Find my kind of place**. Select preferences, a destination, the kind of day you want, available time, and activities.
+1. Open **More tools → Find my kind of place**. Select preferences, a destination, the kind of day you want, available time, and activities.
 2. Choose the dated Valley Fair example for an immediate trial, or search your own mall/neighborhood and request mapped places.
 3. Inspect three matches and their evidence. Build an outing of up to three stops and open its route in Google Maps.
 4. Prepare a scoped Maps/Xiaohongshu research brief, or bring back a sourced finding to compare.
@@ -67,7 +82,7 @@ The purpose is less repeated explanation, less time deciding, and more useful ou
 
 ## Current limits
 
-Context suggestions, prompt assembly, place matching, and evidence-backed answers use transparent local logic. Optional MiniLM AI improves memory retrieval, not prose generation. There is no generative chatbot or autonomous background browser in this release.
+Check-in segmentation, prompt assembly, place matching, and evidence-backed answers use transparent local logic. Optional MiniLM AI improves category suggestions and memory retrieval, not prose generation. There is no generative chatbot or autonomous background browser in this release. The product helps build an evolving personal context layer; it does not automatically possess all information in a visitor's accounts.
 
 Xiaohongshu integration is an explicit search/research handoff plus pasted findings, not account access or automatic scraping. The generated brief permits read-only research and requires a separate approval for external writes or purchases. Digital U itself does not execute those actions. No ad network, sponsor dashboard, payment flow, or campaign delivery is enabled.
 
@@ -91,7 +106,7 @@ Open the URL Vite prints. No `.env` file, API key, database, or paid service is 
 The install flag skips unused native ONNX GPU downloads; browser inference uses `onnxruntime-web`. CI sets the same environment variable. In PowerShell, set `$env:ONNXRUNTIME_NODE_INSTALL = "skip"` before `npm ci`.
 
 ```sh
-npm test          # 73 context, prompt, importer, decision, backup, and recall tests
+npm test          # 91 learning, context, prompt, importer, decision, backup, and recall tests
 npm run build    # strict TypeScript + production build
 npm run preview  # serve the production build
 npm audit        # dependency audit
@@ -168,7 +183,11 @@ Fields: `kind` = `place` or `note`; `status` = `visited`, `saved`, `reservation`
 - `src/places.ts`: configurable providers, bounded query generation, validation, caching, cancellation, and timeouts.
 - `src/context.ts`: context metadata, freshness, relevance suggestions, bounded prompt compilation, portable prompt exports.
 - `src/ContextStudio.tsx`: context management, sharing controls, editing, and exact prompt preview.
-- `src/core.test.ts`, `src/discovery.test.ts`, and `src/context.test.ts`: regression suites. `.github/workflows/ci.yml` runs tests, build, and audit.
+- `src/learning.ts`: bounded check-ins, category suggestions, related records, atomic updates, reversible saves, and profile sections.
+- `src/DigitalHome.tsx`: daily check-in, compact review, evolving profile, and temporary onboarding example.
+- `src/UseAI.tsx`: simple task-to-prompt workflow with reviewed scope and external AI handoff.
+- `src/PrivateAI.tsx`: explicit model opt-in, progress, cancellation, and lifecycle cleanup.
+- `src/core.test.ts`, `src/discovery.test.ts`, `src/context.test.ts`, and `src/learning.test.ts`: regression suites. `.github/workflows/ci.yml` runs tests, build, and audit.
 
 ## Next integrations
 

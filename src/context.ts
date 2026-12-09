@@ -112,6 +112,9 @@ export function makeContext(
       state: previous ? contextMeta(previous).state : "active",
       updatedAt: now,
       ...(input.current ? { reviewedAt: now } : {}),
+      ...(previous?.context?.replacesId
+        ? { replacesId: previous.context.replacesId }
+        : {}),
     },
   };
 }

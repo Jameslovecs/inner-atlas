@@ -18,6 +18,7 @@ export interface ContextMeta {
   pinned: boolean;
   updatedAt: string;
   reviewedAt?: string;
+  replacesId?: string;
 }
 export interface Memory {
   id: string;

@@ -4,7 +4,7 @@
 
 Used synthetic personal records and public map data only. No personal mailbox, Drive files, or location history was read for development.
 
-- **50 automated tests pass**, including 18 new decision/source tests: changing preferences and day aims, explicit-visit learning, unknown noise/prices/hours, vegan versus vegetarian evidence, limited dietary availability, accessibility conflicts, sponsorship-independent scoring, unverified shared descriptions, missing coordinates, safe source links, route ordering and limits, bounded queries, response validation, and source timestamps. The 32 previous memory/import/backup tests still pass.
+- **51 automated tests pass**, including 19 new decision/source tests: changing preferences and day aims, explicit-visit learning, unknown noise/prices/hours, vegan versus vegetarian evidence, limited dietary availability, accessibility conflicts, sponsorship-independent scoring, unverified shared descriptions, missing coordinates, safe source links, route ordering and limits, bounded queries, response validation, and source timestamps. The 32 previous memory/import/backup tests still pass.
 - Strict TypeScript and production Vite build pass. `npm audit --audit-level=moderate` reports zero vulnerabilities in the locked dependencies. No new runtime dependency or paid service was added.
 - Browser: preference chips → remember → reload retains preferences. Saving a discovered place creates a personal workspace without copying fictional demo memories.
 - Browser: the dated, bundled Valley Fair example renders real OSM places immediately. Original source links, map database age, and unknowns are shown.

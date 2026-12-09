@@ -48,6 +48,19 @@ const rank = (
     memories.filter((m) => m !== null),
   );
 describe("decisions stay grounded in personal and source evidence", () => {
+  it("does not call a frozen-yogurt shop a match for a coffee preference", () => {
+    const dessert = {
+      ...cafe,
+      name: "Frozen yogurt stop",
+      tags: { amenity: "ice_cream", cuisine: "frozen_yogurt" },
+    };
+    expect(
+      rank([dessert], ["Coffee & tea"])[0].matches.join(" "),
+    ).not.toContain("coffee & tea preference");
+    expect(rank([cafe], ["Coffee & tea"])[0].score).toBeGreaterThan(
+      rank([dessert], ["Coffee & tea"])[0].score,
+    );
+  });
   it("explicit coffee preferences change the order, with reasons", () => {
     const shop = {
       ...cafe,

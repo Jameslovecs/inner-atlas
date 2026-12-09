@@ -67,7 +67,7 @@ npm run dev
 Open the URL Vite prints. No `.env` file, API key, database, or paid service is needed.
 
 ```sh
-npm test          # 50 importer, decision, source, backup, and recall tests
+npm test          # 51 importer, decision, source, backup, and recall tests
 npm run build    # strict TypeScript + production build
 npm run preview  # serve the production build
 npm audit        # dependency audit

@@ -155,9 +155,11 @@ export function classify(
       categoryLabel:
         a === "cafe"
           ? "Cafe"
-          : shop === "bakery"
-            ? "Bakery"
-            : "Coffee & treats",
+          : a === "ice_cream"
+            ? "Ice cream"
+            : shop === "bakery"
+              ? "Bakery"
+              : "Coffee & treats",
     };
   if (["restaurant", "fast_food", "food_court"].includes(a))
     return {
@@ -302,7 +304,17 @@ export function rankPlaces(
         description =
           `${place.name} ${place.notes || ""} ${Object.values(tags).join(" ")}`.toLowerCase();
       const sourceKnown = place.source === "OpenStreetMap";
-      if (/coffee|tea|cafe/.test(liked) && place.category === "coffee") {
+      const coffeeOrTeaEvidence =
+        tags.amenity === "cafe" ||
+        ["coffee", "tea"].includes(tags.shop) ||
+        /coffee|tea|cafe|espresso/.test(
+          `${place.name} ${tags.cuisine || ""}`.toLowerCase(),
+        );
+      if (
+        /coffee|tea|cafe/.test(liked) &&
+        place.category === "coffee" &&
+        coffeeOrTeaEvidence
+      ) {
         score += 12;
         matches.push("Fits your coffee & tea preference");
       }

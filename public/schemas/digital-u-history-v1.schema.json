@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inner-atlas.jamesbonds520.chatgpt.site/schemas/digital-u-history-v1.schema.json",
+  "title": "Digital U History v1",
+  "description": "Portable private history. Hash and source-reference integrity are also validated by the application.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "exportedAt",
+    "sources",
+    "records"
+  ],
+  "properties": {
+    "format": {
+      "const": "digital-u-history"
+    },
+    "version": {
+      "const": 1
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 50000,
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "platform",
+        "label",
+        "selfAliases",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^s_[a-f0-9]{64}$"
+        },
+        "platform": {
+          "enum": [
+            "email",
+            "wechat",
+            "qq",
+            "custom"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "selfAliases": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "title",
+        "text",
+        "conversation",
+        "timestampOriginal",
+        "externalId",
+        "sourceFile",
+        "id",
+        "sourceId",
+        "kind",
+        "author",
+        "occurredAt",
+        "importedAt",
+        "original"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 100000,
+          "minLength": 1
+        },
+        "conversation": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "timestampOriginal": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "externalId": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "sourceFile": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^r_[a-f0-9]{64}$"
+        },
+        "sourceId": {
+          "type": "string",
+          "pattern": "^s_[a-f0-9]{64}$"
+        },
+        "kind": {
+          "enum": [
+            "message",
+            "document"
+          ]
+        },
+        "author": {
+          "type": "object",
+          "required": [
+            "name",
+            "address",
+            "role"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "address": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "role": {
+              "enum": [
+                "self",
+                "other",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "occurredAt": {
+          "type": "string",
+          "description": "UTC ISO timestamp only with an explicit source timezone; otherwise empty."
+        },
+        "importedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "original": {
+          "type": "object",
+          "description": "Original parsed source row or decoded email fields, not raw file bytes."
+        }
+      }
+    }
+  }
+}

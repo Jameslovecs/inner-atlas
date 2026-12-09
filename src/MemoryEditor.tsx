@@ -76,6 +76,7 @@ export function MemoryEditor({
                 ...m,
                 id: memory?.id || m.id,
                 createdAt: memory?.createdAt || m.createdAt,
+                provenance: memory?.provenance,
                 context: memory?.context
                   ? {
                       ...memory.context,

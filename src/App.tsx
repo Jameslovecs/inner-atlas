@@ -45,6 +45,7 @@ import { ContextStudio } from "./ContextStudio";
 import { MapView } from "./MapView";
 import { DigitalHome } from "./DigitalHome";
 import { UseAI } from "./UseAI";
+import { SourceHub } from "./SourceHub";
 import { applyCheckIn, undoCheckIn, type LearningReceipt } from "./learning";
 type Page =
   | "home"
@@ -56,9 +57,11 @@ type Page =
   | "map"
   | "assistant"
   | "profile"
+  | "sources"
   | "data";
 const navItems: { id: Page; label: string; icon: typeof Map }[] = [
   { id: "home", label: "Home", icon: Home },
+  { id: "sources", label: "My sources", icon: Database },
   { id: "context", label: "My memory", icon: BookOpen },
   { id: "use", label: "Use with AI", icon: MessageCircle },
 ];
@@ -338,7 +341,9 @@ export default function App() {
               <ShieldCheck size={15} />
               {saving ? "Saving…" : "Stored on this device"}
             </span>
-            {!["home", "use", "context", "advanced"].includes(page) && (
+            {!["home", "use", "context", "advanced", "sources"].includes(
+              page,
+            ) && (
               <button
                 className="btn primary compact"
                 onClick={() => setEditing("new")}
@@ -350,7 +355,7 @@ export default function App() {
           </div>
         </header>
         <main id="main-content">
-          {page !== "home" && page !== "use" && (
+          {page !== "home" && page !== "use" && page !== "sources" && (
             <div className="page-intro">
               <div>
                 <span className="eyebrow">
@@ -451,7 +456,7 @@ export default function App() {
                 setMobileNav(false);
               }}
               onData={() => go("data")}
-              onImport={() => setImporting(true)}
+              onImport={() => go("sources")}
               onUse={(task = "", example = false, samples) => {
                 setUseRequest((r) => ({
                   task,
@@ -496,6 +501,30 @@ export default function App() {
               sampleRecords={useRequest.samples}
               onHome={() => go("home")}
               onAdvanced={() => go("advanced")}
+            />
+          )}
+          {page === "sources" && (
+            <SourceHub
+              memories={isDemo ? [] : allMemories}
+              onMemory={() => go("context")}
+              onSaveMemory={(m) =>
+                commit((w) => {
+                  const base = personal(w);
+                  if (
+                    base.memories.some(
+                      (x) => x.provenance?.recordId === m.provenance?.recordId,
+                    )
+                  )
+                    throw new Error(
+                      "A memory already references this history record. Edit it in My memory.",
+                    );
+                  if (base.memories.length >= MAX_MEMORIES)
+                    throw new Error(
+                      "Your memory cards have reached the 1,000-record limit. Your source history has its own separate capacity.",
+                    );
+                  return { ...base, memories: [...base.memories, m] };
+                })
+              }
             />
           )}
           {(page === "context" || page === "advanced") && (
@@ -806,9 +835,16 @@ export default function App() {
                     <h2>Bring memories in</h2>
                   </div>
                   <p>
-                    Import Google Maps exports, email files, and notes. Review
-                    every record before it enters your atlas.
+                    Keep email, chat exports, and documents in My sources.
+                    Import Maps exports or individual notes directly as memory
+                    cards below.
                   </p>
+                  <button
+                    className="btn secondary"
+                    onClick={() => go("sources")}
+                  >
+                    Manage & export source history
+                  </button>{" "}
                   <button
                     className="btn primary"
                     onClick={() => setImporting(true)}
@@ -825,12 +861,12 @@ export default function App() {
                 <div className="panel">
                   <div className="panel-heading">
                     <Download size={21} />
-                    <h2>Take your context with you</h2>
+                    <h2>Back up your memory cards</h2>
                   </div>
                   <p>
-                    Export all context, including private and archived records,
+                    Export memory cards, including private and archived records,
                     original excerpts, and preferences as a portable JSON
-                    backup. Store it somewhere safe.
+                    backup. Source history is exported separately in My sources.
                   </p>
                   <button
                     className="btn secondary"
@@ -845,7 +881,7 @@ export default function App() {
                     }}
                   >
                     <Download size={16} />
-                    Export backup
+                    Export memory backup
                   </button>
                   <input
                     className="sr-only"
@@ -887,7 +923,7 @@ export default function App() {
                     className="text-btn restore-link"
                     onClick={() => restoreInput.current?.click()}
                   >
-                    Restore a backup
+                    Restore a memory backup
                   </button>
                 </div>
               </div>
@@ -900,10 +936,11 @@ export default function App() {
                   <div>
                     <h3>Your records stay here</h3>
                     <p>
-                      Memories and preferences are stored in this browser’s
-                      IndexedDB. There is no account, server database,
-                      analytics, or automatic Google access. Anyone with access
-                      to this browser profile may be able to read them.
+                      Memories, source history, and preferences are stored in
+                      this browser’s IndexedDB. There is no account, server
+                      database, analytics, or automatic Google access. Anyone
+                      with access to this browser profile may be able to read
+                      them.
                     </p>
                   </div>
                   <div>
@@ -924,7 +961,9 @@ export default function App() {
                       Browser storage is not a cloud backup or an encrypted
                       vault. Clearing site data, changing devices, or browser
                       storage eviction can remove your atlas. Export regularly.
-                      No cross-device synchronization is included.
+                      No cross-device synchronization is included. Export both
+                      your memory cards and source history to keep a complete
+                      copy.
                     </p>
                   </div>
                   <div>
@@ -943,8 +982,9 @@ export default function App() {
                 <div>
                   <h3>A fresh page</h3>
                   <p>
-                    Delete your memories and preferences from this browser.
-                    Export a backup first if you want to keep them.
+                    Delete memory cards and preferences from this browser.
+                    Source history is managed and removed separately in My
+                    sources.
                   </p>
                 </div>
                 <button
@@ -952,7 +992,7 @@ export default function App() {
                   onClick={() => setConfirm("clear")}
                 >
                   <Trash2 size={16} />
-                  Delete my atlas
+                  Delete memory cards
                 </button>
               </div>
               {!isDemo && (
@@ -966,7 +1006,7 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Digital U v4.0 · Source & setup guide
+                  Digital U v5.0 · Source & setup guide
                 </a>
                 <span>Free to use. No subscriptions or API keys.</span>
               </p>
@@ -1038,7 +1078,7 @@ export default function App() {
             confirm === "demo"
               ? "Explore the sample atlas?"
               : confirm === "clear"
-                ? "Delete your atlas?"
+                ? "Delete your memory cards?"
                 : "Make room for your own story"
           }
           onClose={() => setConfirm(null)}
@@ -1047,7 +1087,7 @@ export default function App() {
             {confirm === "demo"
               ? "This replaces your current memories and preferences with fictional sample data. Export your current atlas first if you want to keep it."
               : confirm === "clear"
-                ? "This permanently removes your memories and preferences from this browser. Downloaded backups are not affected. This cannot be undone."
+                ? "This permanently removes memory cards and preferences from this browser. Source history and downloaded backups remain. To remove source history, use My sources. This cannot be undone."
                 : "Start with a clean atlas. The fictional sample memories will be removed, and you can add your own places and notes."}
           </p>
           <div className="modal-actions">
@@ -1071,7 +1111,7 @@ export default function App() {
                   await commit(
                     () => next,
                     confirm === "clear"
-                      ? "Your personal atlas has been deleted."
+                      ? "Memory cards and preferences deleted. Source history remains in My sources."
                       : "Your atlas is ready.",
                   )
                 ) {
@@ -1085,7 +1125,7 @@ export default function App() {
               {confirm === "demo"
                 ? "Load sample atlas"
                 : confirm === "clear"
-                  ? "Delete everything"
+                  ? "Delete memory cards"
                   : "Start my atlas"}
             </button>
           </div>

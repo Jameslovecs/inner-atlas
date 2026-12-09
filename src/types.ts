@@ -37,6 +37,15 @@ export interface Memory {
   mapsUrl?: string;
   createdAt: string;
   context?: ContextMeta;
+  provenance?: {
+    recordId: string;
+    sourceId: string;
+    platform: "email" | "wechat" | "qq" | "custom";
+    author: string;
+    authorRole: "self" | "other" | "unknown";
+    timestampOriginal: string;
+    excerpted: boolean;
+  };
 }
 export interface Preferences {
   likes: string[];

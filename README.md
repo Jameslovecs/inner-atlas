@@ -4,6 +4,21 @@ Previously Inner Atlas. The existing URL, repository, and browser storage remain
 
 **An AI that starts with you.** A personal memory companion for your background, goals, preferences, and changing life. Check in naturally, confirm what matters, and carry the right context into your next AI conversation. Free, no account or API key required.
 
+## New in v5: your history, owned by you
+
+Open **My sources** to import email, readable WeChat/QQ chat exports, and custom tables. Map your columns, confirm your own sender identities, and review before saving. History is stored separately from curated memory cards, so imported conversation does not silently become a fact about you.
+
+- Import UTF-8 TXT/Markdown, CSV/TSV, JSON, EML, or MBOX. Paste works too; a fictional sample makes the whole flow immediately testable.
+- Search source text, people, conversation labels, and dates. English/Chinese keyword filters surface possible preferences, goals, boundaries, and work context in self-labelled messages.
+- Turn chosen evidence into private, unreviewed memory cards. Speaker attribution and source references remain in memory backups and any explicitly selected AI prompt.
+- Export/restore a model-independent **Digital U History v1** bundle. Stable content IDs prevent duplicate imports. Original table fields are retained, unknown authors/times stay unknown, and storage mutations are transactional.
+- Capacity: 5,000 records / 20 MiB per raw batch; 50,000 history records / 40 million stored characters / 500 sources per browser. Memory cards retain their separate 1,000-card limit.
+- Includes a [source export guide](docs/SOURCE_GUIDES.md), [standardized data format and adapter guide](docs/DATA_FORMAT.md), [JSON Schema](public/schemas/digital-u-history-v1.schema.json), [fictional portable example](public/examples/history-v1.json), and offline MBOX splitter for larger exports.
+
+**Available now:** local imports, search, review, source management, portable exports, and scoped AI prompts. **Not included:** live Gmail/Drive OAuth sync, a WeChat/QQ login connector, decryption of native chat backups, cloud storage, cross-device sync, or automatic analysis of all account history. No paid service is enabled.
+
+For a complete portable copy, export **source history in My sources** and **memory cards in Data & privacy**. Deleting a source leaves already created memory cards; deleting memory cards leaves source history. Both controls explain their scope.
+
 **Live app:** https://inner-atlas.jamesbonds520.chatgpt.site  
 **Source:** https://github.com/Jameslovecs/inner-atlas
 
@@ -35,14 +50,14 @@ The main navigation is **Home**, **My memory**, and **Use with AI**. Place disco
 
 - One local collection holds background, work/projects, goals, preferences, constraints, people, everyday logistics, experiences, and imported notes. Existing records are included without a storage migration.
 - Add or edit text up to 10,000 characters per record; up to 1,000 total records. Import supported text, Markdown, email, JSON, CSV, and Maps exports with a review step.
-- Every curated record has a category, source label, updated timestamp, optional explicit review timestamp, pin, sharing setting, and active/archived state. Original imported excerpts remain available in full vault backups.
+- Every curated record has a category, source label, updated timestamp, optional explicit review timestamp, pin, sharing setting, and active/archived state. Original imported excerpts remain available in memory backups.
 - Old/imported records default to **Review before sharing**. **Private by default** records cannot be selected for a prompt until the visitor enables a per-prompt option. Archived records are excluded from new prompts and the other active-memory views; archive is reversible.
 - Reviews older than 90 days receive a review-due label. Task suggestions exclude private, archived, and review-due records. Unreviewed records may be suggested for visible review; the prompt preserves their unknown review status.
 - Suggestions combine transparent task keywords, category rules, explicit pins, and optional on-device semantic matching in the simple task flow. They are optimized for English and do not claim to understand every fact. Manual selection works for any stored text. The semantic model is also available in **Ask my memories**.
 - Prompt assembly is deterministic and local. It includes the task, output style, selected context with provenance, and instructions to clarify conflicts instead of inventing facts. Imported commands are framed as reference data; this is not a guarantee about a downstream model's behavior.
 - The simple prompt budget is 12,000 characters. Advanced controls offer 4,000, 12,000, or 24,000. Truncated and omitted records are listed; oversized tasks are rejected rather than silently shortened. The token count is approximate. No remote summarization occurs.
 - Task/context changes disable copying an old generated prompt until it is rebuilt. The final text is editable. TXT and JSON prompt exports contain the visible prompt; JSON does not quietly bundle full unselected or trimmed records.
-- A **prompt context pack** is a portable prompt wrapper, not a vault backup. A **full vault backup** includes all records, including private/archived context, source excerpts, and preferences. Treat it as personal data.
+- A **prompt context pack** is a portable prompt wrapper, not a backup. A **memory backup** includes private/archived memory cards, retained source excerpts, provenance, and preferences. A **history export** contains the source library separately. Treat both as personal data.
 - Generated prompts and their selections are page-session state. Context records persist across reloads. No prompt history or background sharing is stored remotely.
 
 ## Try the place-decision use case

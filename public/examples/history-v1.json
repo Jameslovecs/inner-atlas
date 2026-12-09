@@ -1,0 +1,41 @@
+{
+  "format": "digital-u-history",
+  "version": 1,
+  "exportedAt": "2026-01-12T10:00:00.000Z",
+  "sources": [
+    {
+      "id": "s_aa49093be7e9df5e4706cfae0ff52a8bb6acdbaf113385484147514b1311a6b4",
+      "platform": "custom",
+      "label": "Fictional example chats",
+      "selfAliases": [
+        "Jamie"
+      ],
+      "createdAt": "2026-01-12T10:00:00.000Z"
+    }
+  ],
+  "records": [
+    {
+      "sourceId": "s_aa49093be7e9df5e4706cfae0ff52a8bb6acdbaf113385484147514b1311a6b4",
+      "kind": "message",
+      "title": "Weekend preferences",
+      "text": "Fictional example: I prefer quiet cafes.",
+      "author": {
+        "name": "Jamie",
+        "address": "",
+        "role": "self"
+      },
+      "conversation": "Weekend plans",
+      "timestampOriginal": "2026-01-10T18:30:00+08:00",
+      "occurredAt": "2026-01-10T10:30:00.000Z",
+      "externalId": "example-1",
+      "sourceFile": "fictional-example.json",
+      "importedAt": "2026-01-12T10:00:00.000Z",
+      "original": {
+        "text": "Fictional example: I prefer quiet cafes.",
+        "author": "Jamie",
+        "timestamp": "2026-01-10T18:30:00+08:00"
+      },
+      "id": "r_87f60b0017f8cc8d13c084d3fc3f98a9b3b106ac858b82d89275c7ca3c5ee4fc"
+    }
+  ]
+}

@@ -243,7 +243,7 @@ export function DigitalHome({
               <div className="du-small-actions">
                 <button onClick={onImport} disabled={busy}>
                   <FileUp size={16} />
-                  Import a file
+                  Bring my history
                 </button>
                 <span>{input.length.toLocaleString()} / 10,000</span>
               </div>

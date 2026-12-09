@@ -297,6 +297,13 @@ export function compilePrompt(input: PromptInput): PromptResult {
       source: m.source,
       lastUpdated: meta.updatedAt,
       lastReviewed: meta.reviewedAt || "not reviewed",
+      ...(m.provenance
+        ? {
+            provenance: m.provenance,
+            authorshipNote:
+              "Historical source evidence; another person's words are not facts about the user. Authorship is user-labelled, not verified.",
+          }
+        : {}),
       ...(m.kind === "place"
         ? { placeStatus: m.status, rating: m.feeling, city: m.city }
         : {}),

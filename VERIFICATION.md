@@ -1,5 +1,19 @@
 # Release verification
 
+## Digital U 5.0 — Portable personal history
+
+Verified December 8, 2026 (Pacific time), using synthetic records only.
+
+- **116 automated tests pass**, including 25 history tests covering custom mapping, source field retention, exact sender aliases, unknown authors/timezones, chat boundaries, QQ layouts, MIME/MBOX parsing, invalid/binary/oversized inputs, UTF-16/GBK decoding, conservative theme filters, source identity, cross-file and concurrent deduplication, transactional rollback, paged search, export/remove/restore, tampered exports, source deletion isolation, private-default memory promotion, provenance round-trips, and explicit prompt inclusion.
+- Browser: the fictional custom CSV is detected and mapped, shows two self-authored messages and one other person's message, and saves three history records. Preference filtering excludes the other person's concert preference. A chosen source becomes a private, unreviewed memory card with retained attribution. Reload preserves both source history and the memory. Reimport reports zero additions and three duplicates.
+- Browser: **Export all history** produced a 2,141-byte JSON download with three records and one source. Filesystem inspection confirms original mapped fields and role labels are retained, and unrelated private memory content is absent. The browser download-event observer timed out, so the saved artifact was checked independently.
+- Responsive browser checks at 390 × 844: source library and WeChat import controls fit a 390px document width; the import dialog has a 368px scroll width. Desktop layout was visually inspected. No console errors were observed in the completed flows.
+- Offline MBOX splitter: a synthetic three-message mailbox becomes two parts with every subject preserved; the original file is unchanged and an existing output directory is rejected.
+- Strict TypeScript, production build, and dependency audit pass; zero known dependency vulnerabilities. The browser runtime remains externalized to its pinned official CDN artifact for hosting size compatibility.
+- No actual personal accounts were accessed. No paid service, OAuth connector, encrypted-backup decryption, cloud database, or cross-device sync was enabled. Existing memory data and version-1 memory backups remain compatible. Source-history and memory-card backups/deletion have clearly separate scopes.
+
+Browser-native file selection retains the extension permission limitation documented below; pasted input and actual file parsers/decoders are tested. The app does not claim unlimited ingestion or universal WeChat/QQ export compatibility. Full library capacity is enforced by code, with boundary/transaction tests; a real 50,000-message browser archive was not performance-benchmarked.
+
 ## Digital U 4.0 — Daily learning and a simpler product
 
 Verified December 8, 2026 (Pacific time), using synthetic records only.

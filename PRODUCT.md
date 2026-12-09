@@ -2,11 +2,13 @@
 
 Digital U is a personal context layer that belongs to its user. People should not have to rebuild their identity, project background, constraints, and preferences every time they use a different AI. The durable asset is their well-managed context; the immediate output is a focused prompt they can take to the assistant they choose.
 
-The core loop is **check in → confirm what matters → use the memory → bring back what changed**. The input can be background, ongoing projects, a new life constraint, a preference, a document excerpt, or something learned from a decision. The product keeps provenance, freshness, scope, and user corrections visible. The immediate product is three screens: Home, My memory, and Use with AI.
+The core loop is **bring history or check in → confirm what matters → use the memory → bring back what changed**. The input can be background, ongoing projects, a new life constraint, a preference, a document excerpt, or something learned from a decision. The product keeps provenance, freshness, scope, and user corrections visible. The main screens are Home, My sources, My memory, and Use with AI.
 
 Place discovery is the first concrete decision use case on this foundation. The broader purpose is better decisions and happier days. More stored information and more time in the app are not success on their own.
 
 ## What shipped
+
+Version 5 adds a source-history layer for email, readable WeChat/QQ records, and custom data. A column mapper, sender aliases, import preview, search, conservative theme filters, stable IDs, source removal, and portable History v1 exports make ownership concrete. Source evidence and personal memories have separate storage and separate exports. Memory cards created from history are private and unreviewed until the user decides otherwise. The app does not infer identity from another person's message or quietly send full archives to an AI.
 
 A daily check-in turns the visitor's own words into compact review cards. Optional local AI suggests categories by meaning. Visitors keep, correct, or mark entries private before saving. Related memories can be updated while preserving earlier versions, and a recent save can be undone. A simple task flow uses the evolving context to prepare a portable prompt. Sources, freshness, privacy settings, archives, and full backups remain available. The current implementation uses local semantic matching and prompt compilation, not paid generation or automatic collection from all accounts.
 

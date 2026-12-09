@@ -113,6 +113,31 @@ export function normalizeMemory(
     ...(cleanContextMeta(r.context)
       ? { context: cleanContextMeta(r.context) }
       : {}),
+    ...(cleanProvenance(r.provenance)
+      ? { provenance: cleanProvenance(r.provenance) }
+      : {}),
+  };
+}
+function cleanProvenance(raw: unknown): Memory["provenance"] | undefined {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+  const r = raw as Record<string, unknown>;
+  if (
+    !/^r_[a-f0-9]{64}$/.test(text(r.recordId, 100)) ||
+    !/^s_[a-f0-9]{64}$/.test(text(r.sourceId, 100)) ||
+    !["email", "wechat", "qq", "custom"].includes(String(r.platform))
+  )
+    return undefined;
+  return {
+    recordId: text(r.recordId, 100),
+    sourceId: text(r.sourceId, 100),
+    platform: r.platform as NonNullable<Memory["provenance"]>["platform"],
+    author: text(r.author, 500),
+    authorRole:
+      r.authorRole === "self" || r.authorRole === "other"
+        ? r.authorRole
+        : "unknown",
+    timestampOriginal: text(r.timestampOriginal, 200),
+    excerpted: r.excerpted === true,
   };
 }
 export function cleanContextMeta(raw: unknown): ContextMeta | undefined {

@@ -12,3 +12,5 @@ test-results/
 playwright-report/
 *.tar.gz
 personal-data/
+__pycache__/
+*.pyc

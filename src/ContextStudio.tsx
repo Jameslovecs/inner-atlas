@@ -815,6 +815,28 @@ export function ContextStudio({
                       <span>{m.source}</span>
                       <small>Updated {dateLabel(meta.updatedAt)}</small>
                     </div>
+                    {m.provenance && (
+                      <details className="du-previous-version">
+                        <summary>
+                          <History size={14} /> History source
+                        </summary>
+                        <p>
+                          {m.provenance.author} ·{" "}
+                          {m.provenance.authorRole === "self"
+                            ? "My own words"
+                            : m.provenance.authorRole === "other"
+                              ? "Someone else’s words"
+                              : "Authorship unverified"}{" "}
+                          · {m.provenance.timestampOriginal || "No source date"}
+                        </p>
+                        <p>{m.sourceText}</p>
+                        <small>
+                          {m.provenance.excerpted
+                            ? "Source excerpt. Full record is in My sources."
+                            : "Source excerpt retained with this memory."}
+                        </small>
+                      </details>
+                    )}
                     <div className={`context-review-state ${fresh}`}>
                       <CheckCheck size={14} />
                       {fresh === "current"
